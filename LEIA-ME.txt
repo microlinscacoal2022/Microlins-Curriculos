@@ -1,7 +1,14 @@
-CORREÇÃO DO GERADOR DE CURRÍCULOS MICROLINS
+CORREÇÃO DO LOGIN - MICROLINS CURRÍCULOS
 
-Este pacote corrige o erro de JavaScript causado pela tentativa de configurar o botão changeModel, que não existe mais na tela.
-Contém index.html e app.js compatíveis, mantendo apenas o modelo Impacto Profissional.
+1. No GitHub, abra o repositório Microlins-Curriculos.
+2. Na raiz (mesmo nível do config.js), substitua SOMENTE index.html e app.js pelos arquivos deste pacote.
+3. Faça Commit changes diretamente na branch main.
+4. No Render, aguarde o deploy automático ficar Live.
+5. Abra o site e pressione Ctrl+Shift+R.
 
-No GitHub, substitua os dois arquivos da raiz do repositório (index.html e app.js) pelos arquivos deste ZIP e faça Commit changes. Aguarde o Render publicar e atualize com Ctrl+F5.
-Os currículos salvos no Supabase não são apagados por esta correção.
+IMPORTANTE:
+- Não substitua nem apague config.js.
+- Não execute SQL nem altere o Supabase.
+- Os dados dos currículos permanecem no banco.
+- Este pacote mantém somente o modelo Impacto Profissional.
+- O app.js verifica se o botão changeModel existe antes de registrar o clique, evitando o erro Cannot set properties of null.
