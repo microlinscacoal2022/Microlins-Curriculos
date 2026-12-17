@@ -268,6 +268,155 @@ button.light{background:#eaf1f8;color:#124a79}
 
 
 .start-choice-grid{display:grid;grid-template-columns:minmax(260px,540px);justify-content:center;margin:36px auto}.start-choice{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:#fff!important;color:#12385b!important;border:2px solid #dce6f1;border-radius:18px;padding:35px 28px;min-height:280px;box-shadow:0 5px 22px #163a5a12}.start-choice:hover{border-color:#0c69ad;transform:translateY(-2px)}.start-choice-icon{font-size:42px;color:#0b78bd}.start-choice strong{font-size:22px}.start-choice small{font-size:14px;line-height:1.6;color:#61758b;max-width:390px}.start-choice-cta{margin-top:auto;background:#0e477c;color:#fff;border-radius:999px;padding:11px 25px;font-size:14px}
+
+
+/* ===== Coleção Microlins Conecta — seis layouts inspirados em tendências profissionais ===== */
+/* Keystone: azul suave, barra lateral funcional e leitura clara. */
+.resume[data-template='azul'] .resume-body{display:grid!important;grid-template-columns:34% minmax(0,66%);gap:0;padding:0 30px 34px}
+.resume[data-template='azul'] .resume-col:first-child{background:#edf5fc;padding:22px 18px;display:block}
+.resume[data-template='azul'] .resume-col:last-child{padding:22px 8px 10px 24px;display:block}
+.resume[data-template='azul'] .mod-block{margin:0 0 19px;padding:0 0 15px;border:0;border-bottom:1px solid #d7e5f2;border-radius:0;box-shadow:none;background:transparent}
+.resume[data-template='azul'] .mod-block h3{background:none;color:#155b91;padding:0;border-radius:0;font-size:10px;letter-spacing:.13em}
+.resume[data-template='azul'] .resume-head{background:#0c4778;border:0;min-height:165px;padding:32px 34px 24px;grid-template-columns:minmax(0,1fr) 125px}
+.resume[data-template='azul'] .resume-head::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:6px;background:#55a9e5}
+.resume[data-template='azul'] .resume-identity h2{font-size:34px;letter-spacing:.015em}
+.resume[data-template='azul'] .resume-topline{color:#dceeff}
+.resume[data-template='azul'] .role-pill{background:#fff;color:#0c4778}
+.resume[data-template='azul'] .resume-photo{width:112px;height:112px;border-radius:50%;border:5px solid #fff;outline:2px solid #7dbce9}
+
+/* Helix: minimalista, centrado, com foto circular e bastante espaço em branco. */
+.resume[data-template='verde']{background:#fff;color:#253b3a;--accent:#247b70;--ink:#344b49}
+.resume[data-template='verde']::before,.resume[data-template='verde']::after{display:none!important}
+.resume[data-template='verde'] .resume-head{display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:30px 36px 18px!important;background:#fff;border:0}
+.resume[data-template='verde'] .photo-slot{position:relative!important;inset:auto!important;order:0;margin:0 0 14px}
+.resume[data-template='verde'] .resume-photo{width:112px;height:112px;border:4px solid #fff;outline:3px solid #b8dcd5;box-shadow:0 3px 16px #153d3820}
+.resume[data-template='verde'] .resume-identity{order:1;align-items:center!important;width:100%;max-width:none!important}
+.resume[data-template='verde'] .resume-identity h2{font-family:Arial,Helvetica,sans-serif!important;font-size:34px!important;color:#203d3a!important;margin:0 0 8px!important;max-width:100%!important;text-align:center;letter-spacing:.01em}
+.resume[data-template='verde'] .resume-topline{background:transparent!important;color:#627b77!important;margin:0 0 10px!important;padding:0!important;text-align:center}
+.resume[data-template='verde'] .role-pill{background:#eaf5f2!important;color:#23685f!important;border-radius:4px;box-shadow:none}
+.resume[data-template='verde'] .resume-body{display:block!important;padding:8px 42px 35px!important}
+.resume[data-template='verde'] .resume-col{display:block!important}
+.resume[data-template='verde'] .mod-block{margin:0 0 19px!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid #dce9e6!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.resume[data-template='verde'] .mod-block h3{display:block!important;background:transparent!important;color:#247b70!important;padding:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.13em!important}
+.resume[data-template='verde'] .mod-block p{color:#344b49!important}
+
+/* Quantum: duas colunas equilibradas, com painel lateral de competências e contatos. */
+.resume[data-template='cinza-laranja']{background:#fff!important;color:#303b48!important;--accent:#b56c22;--ink:#35404b}
+.resume[data-template='cinza-laranja']::before,.resume[data-template='cinza-laranja']::after{display:none!important}
+.resume[data-template='cinza-laranja'] .resume-head{background:#273747!important;display:grid!important;grid-template-columns:minmax(0,1fr) 118px!important;padding:30px 34px 24px!important;min-height:160px!important;border-bottom:5px solid #d69a50!important}
+.resume[data-template='cinza-laranja'] .resume-identity h2{background:transparent!important;color:#fff!important;padding:0!important;margin:0 0 10px!important;font-size:33px!important;box-shadow:none!important}
+.resume[data-template='cinza-laranja'] .resume-topline{background:transparent!important;color:#dce5ec!important;padding:0!important}
+.resume[data-template='cinza-laranja'] .role-pill{background:#d69a50!important;color:#243342!important}
+.resume[data-template='cinza-laranja'] .resume-body{display:grid!important;grid-template-columns:36% minmax(0,64%)!important;gap:0!important;padding:0 30px 30px!important}
+.resume[data-template='cinza-laranja'] .resume-col:first-child{background:#f1f3f5;padding:22px 17px!important;display:block!important}
+.resume[data-template='cinza-laranja'] .resume-col:last-child{padding:22px 8px 10px 24px!important;display:block!important}
+.resume[data-template='cinza-laranja'] .mod-block{margin:0 0 18px!important;padding:0 0 14px!important;background:transparent!important;border:0!important;border-bottom:1px solid #d7dde2!important;border-radius:0!important;box-shadow:none!important}
+.resume[data-template='cinza-laranja'] .mod-block h3{background:transparent!important;color:#a45f20!important;padding:0!important;border-radius:0!important;font-size:10px!important;letter-spacing:.12em!important}
+.resume[data-template='cinza-laranja'] .contact-bullet{background:#d69a50!important;color:#243342!important}
+
+/* Horizon: tradicional, uma coluna, sem foto e otimizado para leitura ATS. */
+.resume[data-template='preto-branco']{background:#fff!important;color:#202a35!important;--accent:#263d55;--ink:#303b47}
+.resume[data-template='preto-branco']::before,.resume[data-template='preto-branco']::after{display:none!important}
+.resume[data-template='preto-branco'] .resume-head{display:block!important;padding:38px 46px 22px!important;border:0!important;border-bottom:2px solid #263d55!important;min-height:0!important}
+.resume[data-template='preto-branco'] .resume-identity h2{font-family:Georgia,serif;font-size:36px!important;color:#1e344b!important;letter-spacing:0!important}
+.resume[data-template='preto-branco'] .resume-topline{color:#526273!important}
+.resume[data-template='preto-branco'] .role-pill{background:transparent!important;color:#263d55!important;border:0!important;border-left:3px solid #263d55;border-radius:0!important;padding:3px 10px!important;box-shadow:none!important}
+.resume[data-template='preto-branco'] .resume-body{display:block!important;padding:12px 46px 35px!important}
+.resume[data-template='preto-branco'] .resume-col{display:block!important}
+.resume[data-template='preto-branco'] .mod-block{margin:0!important;padding:14px 0!important;border:0!important;border-bottom:1px solid #d9e0e6!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.resume[data-template='preto-branco'] .mod-block h3{background:transparent!important;color:#263d55!important;padding:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.12em!important}
+
+/* Orbit: coluna lateral e trilha vertical para destacar etapas da carreira. */
+.resume[data-template='preto-cinza']{background:#fff!important;color:#303943!important;--accent:#344b63;--ink:#35404a}
+.resume[data-template='preto-cinza']::before{display:none!important}
+.resume[data-template='preto-cinza'] .resume-head{background:#263b50!important;display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;padding:30px 34px 24px!important;min-height:155px!important;border-bottom:5px solid #aab9c7!important}
+.resume[data-template='preto-cinza'] .resume-identity h2{color:#fff!important;font-size:32px!important}
+.resume[data-template='preto-cinza'] .resume-topline{color:#dce5ed!important}
+.resume[data-template='preto-cinza'] .role-pill{background:transparent!important;color:#fff!important;border:1px solid #c2d0dc!important}
+.resume[data-template='preto-cinza'] .resume-body{display:grid!important;grid-template-columns:34% minmax(0,66%)!important;gap:0!important;padding:0 30px 32px!important}
+.resume[data-template='preto-cinza'] .resume-col:first-child{background:#f1f4f6;padding:22px 16px!important;display:block!important}
+.resume[data-template='preto-cinza'] .resume-col:last-child{padding:22px 8px 10px 25px!important;display:block!important;position:relative}
+.resume[data-template='preto-cinza'] .resume-col:last-child::before{content:'';position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:#c8d2dc}
+.resume[data-template='preto-cinza'] .resume-col:last-child .mod-block{position:relative;margin:0 0 19px!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid #e0e5e9!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.resume[data-template='preto-cinza'] .resume-col:last-child .mod-block::before{content:'';position:absolute;left:-21px;top:2px;width:9px;height:9px;border-radius:50%;background:#344b63;border:2px solid #fff;box-shadow:0 0 0 1px #344b63}
+.resume[data-template='preto-cinza'] .mod-block h3{background:transparent!important;color:#344b63!important;padding:0!important;border-radius:0!important;font-size:10px!important;letter-spacing:.12em!important}
+
+/* Axis: alto contraste, faixa de cor e hierarquia visual marcante. */
+.resume[data-template='preto-laranja']{background:#fff!important;color:#222b35!important;--accent:#d87522;--ink:#303a44}
+.resume[data-template='preto-laranja']::before{top:0!important;left:0!important;right:auto!important;width:12px!important;height:100%!important;border-radius:0!important;background:#d87522!important}
+.resume[data-template='preto-laranja']::after{display:none!important}
+.resume[data-template='preto-laranja'] .resume-head{background:#26313d!important;display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;padding:34px 38px 25px!important;min-height:170px!important;border:0!important}
+.resume[data-template='preto-laranja'] .resume-identity h2{font-size:36px!important;color:#fff!important;background:transparent!important;padding:0!important;margin:0 0 10px!important}
+.resume[data-template='preto-laranja'] .resume-topline{color:#f2c49e!important}
+.resume[data-template='preto-laranja'] .role-pill{background:#e58a3c!important;color:#1f2b36!important}
+.resume[data-template='preto-laranja'] .resume-body{display:block!important;padding:10px 42px 35px 50px!important}
+.resume[data-template='preto-laranja'] .resume-col{display:block!important}
+.resume[data-template='preto-laranja'] .mod-block{margin:0 0 18px!important;padding:13px 16px!important;background:#f7f8f9!important;border:0!important;border-left:4px solid #e58a3c!important;border-radius:0 8px 8px 0!important;box-shadow:none!important}
+.resume[data-template='preto-laranja'] .mod-block h3{background:transparent!important;color:#a95819!important;padding:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.12em!important}
+.resume[data-template='preto-laranja'] .mod-block p,.resume[data-template='preto-laranja'] .contact-item p{color:#303a44!important}
+.resume[data-template='preto-laranja'] .contact-item strong{color:#a95819!important}
+
+/* Impressão A4 e telas menores: preservar a identidade sem quebrar as colunas. */
+@media(max-width:650px){
+ .resume[data-template='azul'] .resume-body,.resume[data-template='cinza-laranja'] .resume-body,.resume[data-template='preto-cinza'] .resume-body{grid-template-columns:1fr!important;padding:0 12px 18px!important}
+ .resume[data-template='azul'] .resume-col:first-child,.resume[data-template='cinza-laranja'] .resume-col:first-child,.resume[data-template='preto-cinza'] .resume-col:first-child{padding:14px!important}
+ .resume[data-template='azul'] .resume-col:last-child,.resume[data-template='cinza-laranja'] .resume-col:last-child,.resume[data-template='preto-cinza'] .resume-col:last-child{padding:14px!important}
+ .resume[data-template='verde'] .resume-body,.resume[data-template='preto-branco'] .resume-body{padding:8px 16px 20px!important}
+ .resume[data-template='preto-laranja'] .resume-body{padding:8px 14px 20px 20px!important}
+ .resume[data-template='azul'] .resume-head,.resume[data-template='cinza-laranja'] .resume-head,.resume[data-template='preto-cinza'] .resume-head,.resume[data-template='preto-laranja'] .resume-head{grid-template-columns:minmax(0,1fr) 78px!important;padding:22px 16px!important}
+ .resume[data-template='azul'] .resume-identity h2,.resume[data-template='cinza-laranja'] .resume-identity h2,.resume[data-template='preto-cinza'] .resume-identity h2,.resume[data-template='preto-laranja'] .resume-identity h2{font-size:21px!important}
+ .resume[data-template='azul'] .resume-photo,.resume[data-template='cinza-laranja'] .resume-photo,.resume[data-template='preto-cinza'] .resume-photo,.resume[data-template='preto-laranja'] .resume-photo{width:70px!important;height:70px!important}
+}
+@media print{
+ .resume[data-template='azul'] .resume-body,.resume[data-template='cinza-laranja'] .resume-body,.resume[data-template='preto-cinza'] .resume-body{display:grid!important;grid-template-columns:34% 66%!important;padding:0 9mm 8mm!important}
+ .resume[data-template='verde'] .resume-body,.resume[data-template='preto-branco'] .resume-body,.resume[data-template='preto-laranja'] .resume-body{display:block!important;padding:3mm 9mm 8mm!important}
+ .resume[data-template='azul'] .resume-head,.resume[data-template='cinza-laranja'] .resume-head,.resume[data-template='preto-cinza'] .resume-head,.resume[data-template='preto-laranja'] .resume-head{padding:9mm!important}
+ .resume[data-template='verde'] .resume-head,.resume[data-template='preto-branco'] .resume-head{padding:8mm 9mm 4mm!important}
+ .resume[data-template='preto-cinza'] .resume-col:last-child::before{bottom:8mm}
+}
+
+
+/* Miniaturas da galeria: cada cartão antecipa a estrutura real do modelo. */
+.model-choice .thumb[data-template='azul']{display:grid!important;grid-template-columns:34% 66%!important;background:#f7fbff!important}
+.model-choice .thumb[data-template='azul'] aside{height:100%;background:linear-gradient(180deg,#e6f1fa,#d6e8f7)!important;padding:10px 5px!important}
+.model-choice .thumb[data-template='azul'] .thumb-name{color:#174d78!important;font-size:8px!important;width:100%}
+.model-choice .thumb[data-template='azul'] .thumb-mini{color:#58748d!important}
+.model-choice .thumb[data-template='azul'] .thumb-role{font-size:5px!important}
+.model-choice .thumb[data-template='azul'] .mock-photo{top:42px;right:auto;left:50%;transform:translateX(-50%);width:29px;height:29px}
+.model-choice .thumb[data-template='azul'] main{padding:12px 7px!important}
+.model-choice .thumb[data-template='verde'] aside{background:#fff!important;text-align:center;border-bottom:1px solid #dce9e6}
+.model-choice .thumb[data-template='verde'] .thumb-name{color:#203d3a!important;width:100%;font-size:9px!important}
+.model-choice .thumb[data-template='verde'] .thumb-mini{color:#6b8580!important}
+.model-choice .thumb[data-template='verde'] .thumb-role{background:#eaf5f2!important;color:#23685f!important}
+.model-choice .thumb[data-template='verde'] .mock-photo{position:relative;top:auto;right:auto;margin:0 auto 7px;width:33px;height:33px}
+.model-choice .thumb[data-template='verde'] main{background:#fff!important}
+.model-choice .thumb[data-template='preto-branco'] aside{background:#fff!important;border-bottom:2px solid #263d55}
+.model-choice .thumb[data-template='preto-branco'] .thumb-name{color:#1e344b!important;width:100%;font-family:Georgia,serif;font-size:10px!important}
+.model-choice .thumb[data-template='preto-branco'] .thumb-mini{color:#526273!important}
+.model-choice .thumb[data-template='preto-branco'] .thumb-role{background:#fff!important;color:#263d55!important;border-left:2px solid #263d55;border-radius:0!important}
+.model-choice .thumb[data-template='preto-branco'] .mock-photo{display:none!important}
+.model-choice .thumb[data-template='cinza-laranja']{display:grid!important;grid-template-columns:36% 64%!important;background:#fff!important}
+.model-choice .thumb[data-template='cinza-laranja'] aside{height:100%;background:#f1f3f5!important;border-right:1px solid #d7dde2}
+.model-choice .thumb[data-template='cinza-laranja'] .thumb-name{color:#303b48!important;width:100%;font-size:8px!important}
+.model-choice .thumb[data-template='cinza-laranja'] .thumb-mini{color:#586675!important}
+.model-choice .thumb[data-template='cinza-laranja'] .thumb-role{background:#d69a50!important;color:#243342!important;font-size:5px!important}
+.model-choice .thumb[data-template='cinza-laranja'] .mock-photo{top:65px;right:auto;left:50%;transform:translateX(-50%);width:29px;height:29px}
+.model-choice .thumb[data-template='cinza-laranja'] main{padding:12px 7px!important}
+.model-choice .thumb[data-template='preto-cinza']{display:grid!important;grid-template-columns:34% 66%!important;background:#fff!important}
+.model-choice .thumb[data-template='preto-cinza'] aside{height:100%;background:#f1f4f6!important;border-right:1px solid #dfe5e9}
+.model-choice .thumb[data-template='preto-cinza'] .thumb-name{color:#344b63!important;width:100%;font-size:8px!important}
+.model-choice .thumb[data-template='preto-cinza'] .thumb-mini{color:#657484!important}
+.model-choice .thumb[data-template='preto-cinza'] .thumb-role{background:#344b63!important;color:#fff!important;font-size:5px!important}
+.model-choice .thumb[data-template='preto-cinza'] .mock-photo{top:64px;right:auto;left:50%;transform:translateX(-50%);width:29px;height:29px}
+.model-choice .thumb[data-template='preto-cinza'] main{padding:12px 7px!important;position:relative}
+.model-choice .thumb[data-template='preto-cinza'] main::before{content:'';position:absolute;left:5px;top:13px;bottom:12px;width:2px;background:#c8d2dc}
+.model-choice .thumb[data-template='preto-laranja'] aside{background:#26313d!important;border-left:5px solid #d87522}
+.model-choice .thumb[data-template='preto-laranja'] .thumb-name{color:#fff!important}
+.model-choice .thumb[data-template='preto-laranja'] .thumb-mini{color:#f2c49e!important}
+.model-choice .thumb[data-template='preto-laranja'] .thumb-role{background:#e58a3c!important;color:#1f2b36!important}
+.model-choice .thumb[data-template='preto-laranja'] main{background:#fff!important;border-left:5px solid #d87522}
+.model-choice .thumb[data-template='preto-laranja'] .mini-block{border:0;border-left:3px solid #e58a3c;border-radius:0;background:#f7f8f9}
+
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Acesso exclusivo para alunos da Microlins. Entre com seu cadastro autorizado para criar e salvar seu currículo.</p><div class="auth-lock">🔒 Acesso liberado somente para e-mails de alunos autorizados pela escola.</div><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>
