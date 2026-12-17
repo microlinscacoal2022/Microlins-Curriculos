@@ -182,7 +182,7 @@ async function authScreen(){
  $('authScreen').hidden=true;$('workspace').hidden=false;
  checkAdmin();
  if(seq!==accessCheckSequence||user?.id!==current.id)return;
- msg('authstatus',`Conta ativa: ${current.email}.`);
+ msg('authstatus',`Conta ativa: ${current.email}. Download liberado por código ou pagamento.`);
  updateUsername();syncAccountDisc();buildGallery();
  navigate('criar');
 }
@@ -431,9 +431,7 @@ $('redeemCode').onclick=async()=>{
  const {error}=await client.rpc('resgatar_codigo_curriculo',{p_codigo:code,p_curriculo:paymentResumeId});
  $('redeemCode').disabled=false;
  if(error)return payMsg('Não foi possível usar o código: '+error.message);
- payMsg('Código aceito! Seu currículo está liberado permanentemente para esta conta. Abrindo o PDF...');
- const authorizedId=paymentResumeId;
- await gateExport(authorizedId);
+ payMsg('Código aceito! Seu currículo está liberado permanentemente para esta conta. Abra-o em Meus currículos para salvar em PDF.');
 };
 $('paymentCheck').onclick=async()=>{await asaasStatus();
  if(!paymentResumeId)return;
