@@ -330,7 +330,7 @@ function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;galle
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
 $('goModels').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};
 const returnToForm=$('returnToForm');if(returnToForm)returnToForm.onclick=()=>navigate('criar');
-$('changeModel').onclick=()=>{buildGallery();navigate('criar');$('modelPicker').scrollIntoView({behavior:'smooth',block:'start'});};
+const changeModelButton=$('changeModel');if(changeModelButton)changeModelButton.onclick=()=>{buildGallery();navigate('criar');const picker=$('modelPicker');if(picker)picker.scrollIntoView({behavior:'smooth',block:'start'});};
 $('backToForm').onclick=()=>navigate('criar');
 $('printChosen').onclick=()=>saveCloudResume(true);
 

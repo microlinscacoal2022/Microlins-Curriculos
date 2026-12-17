@@ -1,13 +1,7 @@
-ATUALIZAÇÃO DE LOGIN — MICROLINS CACOAL
+CORREÇÃO DO GERADOR DE CURRÍCULOS MICROLINS
 
-1. Extraia os arquivos.
-2. Substitua apenas index.html e app.js no GitHub do site.
-3. NÃO substitua config.js e NÃO altere tabelas do Supabase.
-4. Aguarde a publicação do Render e atualize com Ctrl+F5.
+Este pacote corrige o erro de JavaScript causado pela tentativa de configurar o botão changeModel, que não existe mais na tela.
+Contém index.html e app.js compatíveis, mantendo apenas o modelo Impacto Profissional.
 
-Nome, e-mail e senha passam a ser exigidos tanto para cadastro quanto para login.
-Para contas existentes com nome gravado, o nome digitado precisa corresponder.
-Para contas antigas sem nome no perfil, o nome será cadastrado no primeiro login validado pelo e-mail e senha.
-O nome NÃO é uma proteção de autenticação adicional; a segurança continua baseada nas credenciais do Supabase.
-
-Teste primeiro em uma conta não administrativa.
+No GitHub, substitua os dois arquivos da raiz do repositório (index.html e app.js) pelos arquivos deste ZIP e faça Commit changes. Aguarde o Render publicar e atualize com Ctrl+F5.
+Os currículos salvos no Supabase não são apagados por esta correção.
