@@ -27,6 +27,37 @@ const updateUsername=()=>{$('sidebarUsername').textContent=displayName(user);};
 const isValidDisc=r=>!!(r?.scores&&['D','I','S','C'].every(k=>Number.isFinite(r.scores[k])&&r.scores[k]>=0&&r.scores[k]<=100));
 const accountDiscFrom=u=>isValidDisc(u?.user_metadata?.disc_result)?u.user_metadata.disc_result:null;
 const values=()=>({...Object.fromEntries(keys.map(k=>[k,$(k).value.trim()])),foto:photoData,modelo:selectedTemplate,disc:accountDisc});
+// Rascunho local: preserva campos, foto, modelo e página ao trocar de aba ou retornar.
+const draftKey=()=>user?.id?`microlins-curriculos-draft-v1:${user.id}`:null;
+let restoringDraft=false, draftReady=false;
+function persistDraft(){
+ const key=draftKey();if(!key||restoringDraft||!draftReady)return;
+ try{
+  const page=['criar','visualizar','salvos','admin','pagamento'].includes(location.hash.slice(1))?location.hash.slice(1):'criar';
+  localStorage.setItem(key,JSON.stringify({version:1,fields:Object.fromEntries(keys.map(k=>[k,$(k)?.value??''])),foto:photoData,modelo:selectedTemplate,editingId,page,updatedAt:Date.now()}));
+ }catch(error){console.warn('Não foi possível guardar o rascunho local:',error);}
+}
+function restoreDraft(){
+ const key=draftKey();if(!key)return false;
+ let draft;try{draft=JSON.parse(localStorage.getItem(key)||'null');}catch{return false;}
+ if(!draft||draft.version!==1||!draft.fields)return false;
+ restoringDraft=true;
+ try{
+  for(const k of keys)if($(k))$(k).value=draft.fields[k]??'';
+  photoData=typeof draft.foto==='string'?draft.foto:'';
+  selectedTemplate=['preto-laranja','modelo2-vermelho','modelo3-minimal'].includes(draft.modelo)?draft.modelo:'preto-laranja';
+  editingId=draft.editingId||null;$('foto').value='';
+  $('photoStatus').textContent=photoData?'Foto do currículo recuperada':'Nenhuma foto selecionada';
+  $('removePhoto').hidden=!photoData;$('editBanner').hidden=!editingId;
+  buildGallery();const selected=templateNames.find(t=>t[0]===selectedTemplate);
+  if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(selected?.[1]||'Modelo 1')+'.';
+  renderResume($('previewMount'),values());
+  if(draft.page==='visualizar'&&$('nome').value.trim())renderChosen();
+  return true;
+ }finally{restoringDraft=false;}
+}
+function clearDraft(){const key=draftKey();if(key){try{localStorage.removeItem(key);}catch{}}}
+
 function syncAccountDisc(){accountDisc=accountDiscFrom(user);discResult=accountDisc;updateDiscStatus();updateDiscPage();}
 function updateDiscPage(){
  const complete=isValidDisc(accountDisc);
@@ -154,8 +185,8 @@ function renderResume(container,raw){
     const body=root.querySelector('.resume-body');body.append(section);
   }
 }
-function resetEditor(){editingId=null;photoData='';selectedTemplate='preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: Modelo 1.';$('form').reset();$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';$('editBanner').hidden=true;renderResume($('previewMount'),values());msg('editorMessage','');}
-function populate(data){const d=cleanData(data);selectedTemplate=d.modelo||'preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(templateNames.find(t=>t[0]===selectedTemplate)?.[1]||'Modelo 1')+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());}
+function resetEditor(){clearDraft();editingId=null;photoData='';selectedTemplate='preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: Modelo 1.';$('form').reset();$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';$('editBanner').hidden=true;renderResume($('previewMount'),values());msg('editorMessage','');}
+function populate(data){const d=cleanData(data);selectedTemplate=d.modelo||'preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(templateNames.find(t=>t[0]===selectedTemplate)?.[1]||'Modelo 1')+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());persistDraft();}
 function hasDisc(){return isValidDisc(accountDisc);}
 function requireDisc(messageId='editorMessage'){
  if(hasDisc())return true;
@@ -165,6 +196,7 @@ function requireDisc(messageId='editorMessage'){
  return false;
 }
 function navigate(page){
+ if(user&&!restoringDraft)persistDraft();
  // Modelo e DISC agora fazem parte da página Criar currículo; visualizar é uma etapa interna.
  if(['inicio','disc','modelos'].includes(page))page='criar';
  if(page==='admin'&&!isAdmin)page='criar';
@@ -173,7 +205,7 @@ function navigate(page){
  if(valid==='admin'&&isAdmin&&!adminRows.length)loadAdmin(true);
  const navPage=valid==='visualizar'||valid==='pagamento'?'criar':valid;
  document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===navPage);b.setAttribute('aria-current',b.dataset.page===navPage?'page':'false');});
- if(location.hash!=='#'+valid)history.replaceState(null,'','#'+valid);window.scrollTo(0,0);
+ if(location.hash!=='#'+valid)history.replaceState(null,'','#'+valid);if(user&&!restoringDraft)persistDraft();window.scrollTo(0,0);
 }
 async function authScreen(){
  const logged=!!user;
@@ -186,7 +218,11 @@ async function authScreen(){
  if(seq!==accessCheckSequence||user?.id!==current.id)return;
  msg('authstatus',`Conta ativa: ${current.email}. Download liberado por código ou pagamento.`);
  updateUsername();syncAccountDisc();buildGallery();
- navigate('criar');
+ const requested=location.hash.slice(1);
+ const validPages=['criar','visualizar','salvos','admin','pagamento'];
+ const page=validPages.includes(requested)?requested:'criar';
+ if(page==='visualizar'&&$('nome').value.trim())renderChosen();
+ navigate(page);
 }
 function selectedCard(row){const card=document.createElement('div');card.className='saved-card';const title=document.createElement('h3');title.textContent=row.nome||'Currículo';const date=document.createElement('small');date.textContent=`Salvo em ${new Date(row.updated_at||Date.now()).toLocaleDateString('pt-BR')}`;const btn=document.createElement('div');btn.className='actions';const open=document.createElement('button');open.textContent='Visualizar';open.onclick=()=>showSaved(row.id);const edit=document.createElement('button');edit.className='light';edit.textContent='Editar';edit.onclick=()=>editSaved(row.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>deleteSaved(row.id);btn.append(open,edit,del);card.append(title,date,btn);return card;}
 function renderList(){const list=$('savedList');list.replaceChildren();if(!rows.length){const p=document.createElement('p');p.textContent='Você ainda não tem currículos salvos. Clique em Criar currículo para começar.';list.append(p);}else rows.forEach(r=>list.append(selectedCard(r)));}
@@ -281,10 +317,10 @@ $('signin').onclick=()=>submitAuth('signIn');$('signup').onclick=()=>submitAuth(
 $('forgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return msg('authmessage','Informe seu e-mail para recuperar a senha.');const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});msg('authmessage',error?error.message:'Se o e-mail estiver cadastrado, você receberá instruções.');};
 $('logout').onclick=async()=>{await client.auth.signOut();user=null;authScreen();history.replaceState(null,'',location.pathname);};
 $('navAdmin').onclick=()=>{if(isAdmin)navigate('admin')};$('adminRefresh').onclick=()=>loadAdmin(true);$('adminMore').onclick=()=>loadAdmin(false);$('adminSearch').oninput=renderAdminList;$('adminClose').onclick=()=>{$('adminViewer').hidden=true;adminViewing=null};$('adminPrint').onclick=()=>{if(adminViewing)printResume('adminMount')};
-$('navCriar').onclick=()=>{if(editingId)resetEditor();buildGallery();navigate('criar');};$('navSalvos').onclick=()=>navigate('salvos');$('cancelEdit').onclick=()=>{resetEditor();navigate('criar');};$('newResume').onclick=()=>resetEditor();
-for(const k of keys)$(k).addEventListener('input',()=>renderResume($('previewMount'),values()));
-$('foto').onchange=async()=>{const file=$('foto').files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return msg('editorMessage','Escolha uma foto JPG, PNG ou WEBP.');if(file.size>12*1024*1024)return msg('editorMessage','A foto deve ter até 12 MB.');const read=()=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});try{const src=await read();const im=new Image();im.src=src;await im.decode();const side=460,ratio=Math.min(1,side/Math.max(im.width,im.height));const canvas=document.createElement('canvas');canvas.width=Math.round(im.width*ratio);canvas.height=Math.round(im.height*ratio);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL('image/jpeg',.76);$('photoStatus').textContent='Foto adicionada';$('removePhoto').hidden=false;msg('editorMessage','Foto pronta para salvar.');renderResume($('previewMount'),values());}catch(e){msg('editorMessage','Não foi possível abrir a foto. Tente outra imagem.');}};
-$('removePhoto').onclick=()=>{photoData='';$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';renderResume($('previewMount'),values());};
+$('navCriar').onclick=()=>{buildGallery();navigate('criar');};$('navSalvos').onclick=()=>navigate('salvos');$('cancelEdit').onclick=()=>{resetEditor();navigate('criar');};$('newResume').onclick=()=>resetEditor();
+for(const k of keys)$(k).addEventListener('input',()=>{renderResume($('previewMount'),values());persistDraft();});
+$('foto').onchange=async()=>{const file=$('foto').files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return msg('editorMessage','Escolha uma foto JPG, PNG ou WEBP.');if(file.size>12*1024*1024)return msg('editorMessage','A foto deve ter até 12 MB.');const read=()=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});try{const src=await read();const im=new Image();im.src=src;await im.decode();const side=460,ratio=Math.min(1,side/Math.max(im.width,im.height));const canvas=document.createElement('canvas');canvas.width=Math.round(im.width*ratio);canvas.height=Math.round(im.height*ratio);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL('image/jpeg',.76);$('photoStatus').textContent='Foto adicionada';$('removePhoto').hidden=false;msg('editorMessage','Foto pronta para salvar.');renderResume($('previewMount'),values());persistDraft();}catch(e){msg('editorMessage','Não foi possível abrir a foto. Tente outra imagem.');}};
+$('removePhoto').onclick=()=>{photoData='';$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';renderResume($('previewMount'),values());persistDraft();};
 let resumeSaving=false;
 async function saveCloudResume(openPayment=false){
  if(!user||resumeSaving)return;
@@ -347,13 +383,16 @@ window.addEventListener('afterprint',()=>{
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));
 });
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
+window.addEventListener('pagehide',persistDraft);
+window.addEventListener('beforeunload',persistDraft);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistDraft();});
 
 const templateNames=[
  ['preto-laranja','Modelo 1','Preto, branco e cinza, com foto circular e seções organizadas'],
  ['modelo2-vermelho','Modelo 2','Faixa lateral vermelha, foto em destaque e duas áreas de conteúdo'],
  ['modelo3-minimal','Modelo 3','Preto e branco minimalista, foto retangular e leitura objetiva']
 ];
-function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());};gallery.append(card);}}
+function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());persistDraft();};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
 $('goModels').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};
 const returnToForm=$('returnToForm');if(returnToForm)returnToForm.onclick=()=>navigate('criar');
@@ -557,7 +596,11 @@ window.addEventListener('keydown',e=>{
 });
 client.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){setTimeout(async()=>{const pass=prompt('Digite uma nova senha com pelo menos 6 caracteres:');if(pass===null)return;if(pass.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');const {error}=await client.auth.updateUser({password:pass});alert(error?error.message:'Senha atualizada com sucesso.');},0);}
- const previous=user?.id;user=session?.user||null;if(previous!==user?.id){paymentResumeId=null;isAdmin=false;adminRows=[];$('navAdmin').hidden=true;}
- void authScreen().then(()=>{if(user&&!$('workspace').hidden){resetEditor();buildGallery();navigate('criar');void refresh();}});
+ const previous=user?.id;user=session?.user||null;const accountChanged=previous!==user?.id;
+ if(accountChanged){draftReady=false;paymentResumeId=null;isAdmin=false;adminRows=[];$('navAdmin').hidden=true;}
+ // Renovação de sessão/retorno à aba não limpa os campos nem força a tela Criar.
+ if(accountChanged||event==='INITIAL_SESSION'){
+  void authScreen().then(async()=>{if(user&&!$('workspace').hidden){buildGallery();restoreDraft();draftReady=true;await refresh();}});
+ }else if(event==='SIGNED_OUT'){void authScreen();}
 });
-resetEditor();const {data:{user:verifiedUser}}=await client.auth.getUser();user=verifiedUser||null;await authScreen();if(user&&!$('workspace').hidden){resetEditor();buildGallery();navigate('criar');await refresh();}
+const {data:{user:verifiedUser}}=await client.auth.getUser();user=verifiedUser||null;await authScreen();if(user&&!$('workspace').hidden){buildGallery();restoreDraft();draftReady=true;await refresh();}else{draftReady=false;resetEditor();}

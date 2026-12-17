@@ -1,13 +1,14 @@
-MICROLINS - MODELOS 1, 2 E 3
+MICROLINS CURRÍCULOS — CORREÇÃO DO MODO DE EDIÇÃO
 
-O pacote mantém o Modelo 1 e adiciona:
-- Modelo 2: layout vermelho, branco e preto com coluna lateral, baseado no PDF Atendente de Restaurante.
-- Modelo 3: layout minimalista preto, branco e cinza, com foto retangular, baseado no PDF moderno simples.
+Correções:
+- Ao editar um currículo salvo e navegar para outra seção, o sistema mantém o ID do currículo que está sendo editado.
+- Ao voltar para Criar currículo, o formulário continua em modo de edição; não inicia um currículo novo.
+- A navegação inicial/autenticação não sobrescreve o rascunho salvo antes de restaurá-lo.
+- Ao voltar ao site ou recarregar a página, os campos, foto, modelo e identificação do currículo em edição são recuperados.
+- Para iniciar um currículo novo, use o botão próprio de novo currículo. O botão de navegação Criar currículo não cancela mais uma edição em andamento.
 
 Instalação:
 1. Extraia o ZIP.
-2. Substitua index.html e app.js no repositório GitHub.
-3. Faça Commit changes e aguarde o deploy do Render.
-4. Atualize o site com Ctrl+F5.
-
-Novos currículos começam no Modelo 1. Currículos salvos que já tenham um dos três identificadores mantêm seu modelo; registros com modelos antigos removidos são convertidos para Modelo 1, sem apagar os dados.
+2. Substitua index.html e app.js no GitHub pelos arquivos deste pacote.
+3. Faça Commit changes.
+4. Aguarde o deploy do Render e teste: Meus currículos > Editar > outra seção > Criar currículo.
