@@ -612,108 +612,36 @@ button.light{background:#eaf1f8;color:#124a79}
  .resume[data-template='azul'] .resume-col:last-child{padding:5mm 4mm 5mm 5mm!important;}
 }
 
-/* CORREÇÃO DEFINITIVA — impressão do Modelo 1 em duas colunas */
+/* Correção de impressão do Modelo 1 */
 @media print {
-  .resume[data-template="preto-laranja"].resume-blue-template {
-    width: 210mm !important;
-    max-width: 210mm !important;
-    min-height: 297mm !important;
-    height: auto !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-    background: #fff !important;
-    color: #303a44 !important;
-    break-after: auto !important;
-    page-break-after: auto !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-body {
+  .resume[data-template='preto-laranja'] .resume-body {
     display: grid !important;
-    grid-template-columns: minmax(0, 34%) minmax(0, 66%) !important;
-    align-items: start !important;
-    column-gap: 0 !important;
-    row-gap: 0 !important;
-    padding: 8mm 8mm 10mm 9mm !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-col {
-    display: block !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    padding: 0 5mm !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-col:first-child {
-    border-right: 1px solid #e0e4e8 !important;
-    background: #f7f8f9 !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-col:last-child {
-    padding-left: 7mm !important;
-  }
-  .resume[data-template="preto-laranja"] .mod-block {
-    display: block !important;
-    width: 100% !important;
-    margin: 0 0 4mm !important;
-    padding: 3mm 3mm !important;
-    box-sizing: border-box !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-head {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 32mm !important;
-    align-items: center !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-photo,
-  .resume[data-template="preto-laranja"] .photo-placeholder {
-    max-width: 28mm !important;
-    max-height: 28mm !important;
-  }
-  .resume[data-template="preto-laranja"] .contact-item {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  .resume[data-template="preto-laranja"] .resume-body p {
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-  }
-}
-
-
-/* ÚLTIMA REGRA DE IMPRESSÃO — prevalece sobre ajustes antigos */
-@media print {
-  html body .resume.resume-blue-template[data-template="preto-laranja"] .resume-body {
-    display: grid !important;
-    grid-template-columns: minmax(0, 34%) minmax(0, 66%) !important;
-    grid-auto-flow: row !important;
+    grid-template-columns: 36% minmax(0, 64%) !important;
     align-items: start !important;
     gap: 0 !important;
-    width: 100% !important;
-    padding: 8mm 8mm 10mm 9mm !important;
-    box-sizing: border-box !important;
+    padding: 8mm 8mm 8mm 9mm !important;
   }
-  html body .resume.resume-blue-template[data-template="preto-laranja"] .resume-body > .resume-col {
+  .resume[data-template='preto-laranja'] .resume-col {
     display: block !important;
-    width: auto !important;
     min-width: 0 !important;
-    max-width: none !important;
+    width: auto !important;
     padding: 0 5mm !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
+    break-inside: auto !important;
   }
-  html body .resume.resume-blue-template[data-template="preto-laranja"] .resume-body > .resume-col:first-child {
-    border-right: 1px solid #e0e4e8 !important;
+  .resume[data-template='preto-laranja'] .resume-col:first-child {
     background: #f7f8f9 !important;
+    border-right: 1px solid #e1e5e9 !important;
   }
-  html body .resume.resume-blue-template[data-template="preto-laranja"] .resume-body > .resume-col:last-child {
+  .resume[data-template='preto-laranja'] .resume-col:last-child {
     padding-left: 7mm !important;
+  }
+  .resume[data-template='preto-laranja'] .mod-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .resume[data-template='preto-laranja'] .resume-head {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 }
 

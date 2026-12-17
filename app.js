@@ -306,14 +306,44 @@ async function saveCloudResume(openPayment=false){
 }
 $('saveCloud').onclick=()=>saveCloudResume(false); $('saveChosen').onclick=()=>saveCloudResume(false);
 $('closeSaved').onclick=()=>{$('savedViewer').hidden=true;viewingId=null;};$('printSaved').onclick=()=>gateExport(viewingId);$('pdf').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de gerar o PDF.');renderResume($('previewMount'),values());msg('editorMessage','Salve o currículo para liberar o PDF por Pix ou código.');};$('editSaved').onclick=()=>editSaved(viewingId);
+let savedPrintBackup=null;
 function printResume(id){
  if($(id).querySelector('.protected-resume'))return;
- // Mantém somente o documento selecionado na área de impressão.
+
+ // Currículos de alunos usam exatamente a mesma área e as mesmas regras
+ // de impressão do painel administrativo, evitando diferenças de CSS.
+ let printId=id;
+ if(id==='savedMount'){
+   savedPrintBackup=$('adminMount').innerHTML;
+   $('adminMount').innerHTML=$('savedMount').innerHTML;
+   printId='adminMount';
+ }
+
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));
- const section=id==='adminMount'?'pageAdmin':id==='savedMount'?'pageSalvos':id==='selectedMount'?'pageVisualizar':'pageCriar';$(section).classList.add('print-target');
- exportAllowed=true;document.body.classList.add('print-authorized');$('previewMount').hidden=id!=='previewMount';$('savedMount').hidden=id!=='savedMount';$('selectedMount').hidden=id!=='selectedMount';$('adminMount').hidden=id!=='adminMount';
- window.print();}
-window.addEventListener('afterprint',()=>{exportAllowed=false;document.body.classList.remove('print-authorized');$('previewMount').hidden=false;$('savedMount').hidden=false;$('selectedMount').hidden=false;$('adminMount').hidden=false;document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));});
+ const section=printId==='adminMount'?'pageAdmin':printId==='savedMount'?'pageSalvos':printId==='selectedMount'?'pageVisualizar':'pageCriar';
+ $(section).classList.add('print-target');
+
+ exportAllowed=true;
+ document.body.classList.add('print-authorized');
+ $('previewMount').hidden=printId!=='previewMount';
+ $('savedMount').hidden=printId!=='savedMount';
+ $('selectedMount').hidden=printId!=='selectedMount';
+ $('adminMount').hidden=printId!=='adminMount';
+ window.print();
+}
+window.addEventListener('afterprint',()=>{
+ exportAllowed=false;
+ document.body.classList.remove('print-authorized');
+ $('previewMount').hidden=false;
+ $('savedMount').hidden=false;
+ $('selectedMount').hidden=false;
+ $('adminMount').hidden=false;
+ if(savedPrintBackup!==null){
+   $('adminMount').innerHTML=savedPrintBackup;
+   savedPrintBackup=null;
+ }
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));
+});
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
 
 const templateNames=[['preto-laranja','Modelo 1','Modelo oficial da Microlins: cabeçalho marcante, detalhes quentes e seções bem definidas']];
