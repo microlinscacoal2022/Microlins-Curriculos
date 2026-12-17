@@ -431,7 +431,9 @@ $('redeemCode').onclick=async()=>{
  const {error}=await client.rpc('resgatar_codigo_curriculo',{p_codigo:code,p_curriculo:paymentResumeId});
  $('redeemCode').disabled=false;
  if(error)return payMsg('Não foi possível usar o código: '+error.message);
- payMsg('Código aceito! Seu currículo está liberado permanentemente para esta conta. Abra-o em Meus currículos para salvar em PDF.');
+ payMsg('Código aceito! Seu currículo está liberado permanentemente para esta conta. Abrindo o PDF...');
+ const authorizedId=paymentResumeId;
+ await gateExport(authorizedId);
 };
 $('paymentCheck').onclick=async()=>{await asaasStatus();
  if(!paymentResumeId)return;
