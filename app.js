@@ -3,7 +3,7 @@ import {SUPABASE_URL,SUPABASE_ANON_KEY} from './config.js';
 const $=id=>document.getElementById(id);
 const keys=['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','cursos','habilidades','perfil','extras'];
 const client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-// Estilos do quadro DISC para os seis modelos, sem alterar seus temas de cores.
+// Estilos do quadro DISC aplicados aos três modelos disponíveis.
 const discCss=document.createElement('style');
 discCss.textContent=`
 .resume .disc-result-box{margin:12px 0 0;padding:0;background:transparent;border:0;border-radius:0;color:var(--ink,#223f60);break-inside:avoid}
@@ -20,7 +20,7 @@ document.head.append(discCss);
 
 let paymentResumeId=null, paymentPixKey="", lastAdminCode="", exportAllowed=false;
 let isAdmin=false, adminRows=[], adminOffset=0, adminHasMore=false, adminViewing=null;
-let user=null, rows=[], editingId=null, viewingId=null, photoData='',selectedTemplate='azul',discResult=null,accountDisc=null,discSaving=false,accessCheckSequence=0;
+let user=null, rows=[], editingId=null, viewingId=null, photoData='',selectedTemplate='preto-laranja',discResult=null,accountDisc=null,discSaving=false,accessCheckSequence=0;
 const msg=(id,s)=>{$(id).textContent=s;};
 const displayName=u=>{const name=u?.user_metadata?.full_name||u?.user_metadata?.name;return String(name||u?.email?.split('@')[0]||'Usuário').trim().slice(0,80);};
 const updateUsername=()=>{$('sidebarUsername').textContent=displayName(user);};
@@ -143,8 +143,8 @@ function renderResume(container,raw){
     const body=root.querySelector('.resume-body');body.append(section);
   }
 }
-function resetEditor(){editingId=null;photoData='';selectedTemplate='azul';discResult=accountDisc;updateDiscStatus();buildGallery();if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: Clássico Azul.';$('form').reset();$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';$('editBanner').hidden=true;renderResume($('previewMount'),values());msg('editorMessage','');}
-function populate(data){const d=cleanData(data);selectedTemplate=d.modelo||'azul';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(chosen?.[1]||'Clássico Azul')+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());}
+function resetEditor(){editingId=null;photoData='';selectedTemplate='preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: Impacto Profissional.';$('form').reset();$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';$('editBanner').hidden=true;renderResume($('previewMount'),values());msg('editorMessage','');}
+function populate(data){const d=cleanData(data);selectedTemplate=templateNames.some(t=>t[0]===d.modelo)?d.modelo:'preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(chosen?.[1]||'Impacto Profissional')+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());}
 function hasDisc(){return isValidDisc(accountDisc);}
 function requireDisc(messageId='editorMessage'){
  if(hasDisc())return true;
@@ -319,7 +319,7 @@ function printResume(id){
 window.addEventListener('afterprint',()=>{exportAllowed=false;document.body.classList.remove('print-authorized');$('previewMount').hidden=false;$('savedMount').hidden=false;$('selectedMount').hidden=false;$('adminMount').hidden=false;document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));});
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
 
-const templateNames=[['preto-laranja','Impacto Profissional','Cabeçalho marcante, detalhes quentes e seções bem definidas'],['azul','Azul Profissional','Barra lateral azul suave para contatos e qualificações'],['verde','Essencial Minimalista','Foto circular, espaço em branco e visual contemporâneo'],['preto-branco','Clássico ATS','Uma coluna, leitura direta e estrutura tradicional'],['cinza-laranja','Duas Colunas','Painel lateral para competências e informações pessoais'],['preto-cinza','Trajetória','Coluna lateral e trilha visual para a trajetória profissional']];
+const templateNames=[['preto-laranja','Impacto Profissional','Cabeçalho marcante, detalhes quentes e seções bem definidas'],['verde','Essencial Minimalista','Foto circular, espaço em branco e visual contemporâneo'],['preto-branco','Clássico ATS','Uma coluna, leitura direta e estrutura tradicional']];
 function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
 $('goModels').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};
