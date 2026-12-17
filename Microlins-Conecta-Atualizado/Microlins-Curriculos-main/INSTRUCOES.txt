@@ -1,0 +1,1 @@
+Atualização do gerador: 6 modelos selecionáveis depois do preenchimento. Envie index.html, app.js e logo-microlins.png ao GitHub, sem alterar config.js e supabase.sql. A publicação do Render deve terminar antes do teste. Modelos são recriações editáveis inspiradas nas referências, não os PDFs como fundos.
