@@ -14,3 +14,12 @@ A confirmação de e-mail foi desativada temporariamente nos testes. Reative **C
 
 ## Modelo
 O currículo replica a organização visual do exemplo enviado (faixa azul, foto circular, duas colunas, títulos azuis e seções). Não reutiliza a foto nem os dados da pessoa da imagem de referência.
+
+## Atualização Microlins Conecta — fluxo e acesso de alunos
+
+1. Execute `INSTALAR_ACESSO_ALUNOS.sql` no SQL Editor do Supabase. O script pressupõe que `INSTALAR_ADMIN_SUPABASE.sql` já foi executado para criar `is_curriculos_admin()`.
+2. Cadastre os e-mails dos alunos em `public.alunos_autorizados` (somente e-mails cadastrados e ativos conseguem abrir o gerador). Exemplo de INSERT está comentado no script.
+3. Publique os arquivos atualizados no repositório/serviço de hospedagem.
+4. Fluxo após login: galeria de modelos → “Criar um novo currículo” → preenchimento dos dados → visualização → salvar/PDF.
+
+O teste DISC continua disponível como recurso opcional; ele não bloqueia mais a criação do currículo. O cadastro de conta no Supabase não concede acesso por si só: o e-mail também precisa estar autorizado pela escola.
