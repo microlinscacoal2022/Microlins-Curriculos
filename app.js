@@ -47,7 +47,12 @@ function updateDiscPage(){
 
 function fallbackObjective(d){return d.situacao==='experiencia'?`Busco uma oportunidade${d.vaga?' na área de '+d.vaga:''} para aplicar meus conhecimentos, aprender e contribuir com a equipe.`:`Busco minha primeira oportunidade${d.vaga?' na área de '+d.vaga:''} para desenvolver minhas habilidades, aprender e contribuir com dedicação e responsabilidade.`;}
 function cleanData(raw={}) {
-  return {...raw};
+  // Currículos antigos com modelos removidos passam a usar Impacto Profissional.
+  // Os dados pessoais, foto, experiências e resultado DISC são preservados.
+  const data={...raw};
+  const availableTemplates=['preto-laranja','verde','preto-branco'];
+  if(!availableTemplates.includes(data.modelo)) data.modelo='preto-laranja';
+  return data;
 }
 function renderResume(container,raw){
   const d=cleanData(raw);
