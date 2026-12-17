@@ -256,6 +256,34 @@ button.light{background:#eaf1f8;color:#124a79}
 @media(max-width:960px){.admin-finance-sections{grid-template-columns:1fr}}
 @media(max-width:550px){.admin-finance-card{padding:15px}.admin-finance-title h3{font-size:15px}}
 
+/* CORRECAO DE QUEBRA DE PAGINA DO CURRICULO */
+@media print {
+  .resume,
+  .resume-wrap {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .resume .mod-block,
+  .resume .left-block,
+  .resume .right-block,
+  .resume .disc-result-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .resume h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .resume p {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
 /* Proteção visual de prévias não liberadas */
 .resume{position:relative!important}
 .preview-watermark{display:none}
