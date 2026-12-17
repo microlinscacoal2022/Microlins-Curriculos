@@ -182,7 +182,7 @@ async function authScreen(){
  $('authScreen').hidden=true;$('workspace').hidden=false;
  checkAdmin();
  if(seq!==accessCheckSequence||user?.id!==current.id)return;
- msg('authstatus',`Conta ativa: ${current.email}. Download liberado por código ou pagamento.`);
+ msg('authstatus',`Conta ativa: ${current.email}.`);
  updateUsername();syncAccountDisc();buildGallery();
  navigate('criar');
 }
