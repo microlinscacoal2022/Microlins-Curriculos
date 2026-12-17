@@ -1,14 +1,16 @@
-MICROLINS CURRÍCULOS — CORREÇÃO DO MODO DE EDIÇÃO
+MICROLINS — REMOÇÃO DO MODELO 2
 
-Correções:
-- Ao editar um currículo salvo e navegar para outra seção, o sistema mantém o ID do currículo que está sendo editado.
-- Ao voltar para Criar currículo, o formulário continua em modo de edição; não inicia um currículo novo.
-- A navegação inicial/autenticação não sobrescreve o rascunho salvo antes de restaurá-lo.
-- Ao voltar ao site ou recarregar a página, os campos, foto, modelo e identificação do currículo em edição são recuperados.
-- Para iniciar um currículo novo, use o botão próprio de novo currículo. O botão de navegação Criar currículo não cancela mais uma edição em andamento.
+Este pacote mantém somente:
+- Modelo 1
+- Modelo 3
+
+O Modelo 2 foi removido da galeria e seus estilos específicos foram retirados.
+Currículos antigos que estiverem gravados como Modelo 2 passam a ser exibidos no Modelo 1 automaticamente. Os dados dos alunos são preservados.
 
 Instalação:
 1. Extraia o ZIP.
-2. Substitua index.html e app.js no GitHub pelos arquivos deste pacote.
+2. No repositório GitHub do site, substitua os arquivos index.html e app.js pelos deste pacote.
 3. Faça Commit changes.
-4. Aguarde o deploy do Render e teste: Meus currículos > Editar > outra seção > Criar currículo.
+4. Aguarde o deploy do Render.
+
+Observação: não apague config.js, logo-microlins.png ou outros arquivos do projeto.

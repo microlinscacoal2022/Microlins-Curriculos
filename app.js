@@ -3,7 +3,7 @@ import {SUPABASE_URL,SUPABASE_ANON_KEY} from './config.js';
 const $=id=>document.getElementById(id);
 const keys=['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','idiomas','cursos','habilidades','perfil','extras'];
 const client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-// Estilos do quadro DISC aplicados aos três modelos disponíveis.
+// Estilos do quadro DISC aplicados aos modelos disponíveis.
 const discCss=document.createElement('style');
 discCss.textContent=`
 .resume .disc-result-box{margin:12px 0 0;padding:0;background:transparent;border:0;border-radius:0;color:var(--ink,#223f60);break-inside:avoid}
@@ -45,7 +45,7 @@ function restoreDraft(){
  try{
   for(const k of keys)if($(k))$(k).value=draft.fields[k]??'';
   photoData=typeof draft.foto==='string'?draft.foto:'';
-  selectedTemplate=['preto-laranja','modelo2-vermelho','modelo3-minimal'].includes(draft.modelo)?draft.modelo:'preto-laranja';
+  selectedTemplate=draft.modelo==='modelo3-minimal'?'modelo3-minimal':'preto-laranja';
   editingId=draft.editingId||null;$('foto').value='';
   $('photoStatus').textContent=photoData?'Foto do currículo recuperada':'Nenhuma foto selecionada';
   $('removePhoto').hidden=!photoData;$('editBanner').hidden=!editingId;
@@ -79,7 +79,7 @@ function updateDiscPage(){
 function fallbackObjective(d){return d.situacao==='experiencia'?`Busco uma oportunidade${d.vaga?' na área de '+d.vaga:''} para aplicar meus conhecimentos, aprender e contribuir com a equipe.`:`Busco minha primeira oportunidade${d.vaga?' na área de '+d.vaga:''} para desenvolver minhas habilidades, aprender e contribuir com dedicação e responsabilidade.`;}
 function cleanData(raw={}) {
   const data={...raw};
-  const allowed=['preto-laranja','modelo2-vermelho','modelo3-minimal'];
+  const allowed=['preto-laranja','modelo3-minimal'];
   if(!allowed.includes(data.modelo)) data.modelo='preto-laranja';
   return data;
 }
@@ -389,7 +389,6 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 const templateNames=[
  ['preto-laranja','Modelo 1','Preto, branco e cinza, com foto circular e seções organizadas'],
- ['modelo2-vermelho','Modelo 2','Faixa lateral vermelha, foto em destaque e duas áreas de conteúdo'],
  ['modelo3-minimal','Modelo 3','Preto e branco minimalista, foto retangular e leitura objetiva']
 ];
 function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());persistDraft();};gallery.append(card);}}
