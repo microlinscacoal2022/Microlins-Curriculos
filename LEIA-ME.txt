@@ -1,14 +1,5 @@
-CORREÇÃO DO LOGIN - MICROLINS CURRÍCULOS
+ATUALIZAÇÃO — NOME DO MODELO
 
-1. No GitHub, abra o repositório Microlins-Curriculos.
-2. Na raiz (mesmo nível do config.js), substitua SOMENTE index.html e app.js pelos arquivos deste pacote.
-3. Faça Commit changes diretamente na branch main.
-4. No Render, aguarde o deploy automático ficar Live.
-5. Abra o site e pressione Ctrl+Shift+R.
+Esta atualização altera somente o nome exibido do currículo Impacto Profissional para Modelo 1. O layout, cores, foto, campos, dados salvos e funcionamento do sistema permanecem iguais.
 
-IMPORTANTE:
-- Não substitua nem apague config.js.
-- Não execute SQL nem altere o Supabase.
-- Os dados dos currículos permanecem no banco.
-- Este pacote mantém somente o modelo Impacto Profissional.
-- O app.js verifica se o botão changeModel existe antes de registrar o clique, evitando o erro Cannot set properties of null.
+No GitHub, substitua os arquivos app.js e index.html pelos arquivos desta pasta e faça Commit changes. Não substitua config.js nem os arquivos/pastas do Supabase. O Render fará o deploy automático.
