@@ -45,7 +45,7 @@ function restoreDraft(){
  try{
   for(const k of keys)if($(k))$(k).value=draft.fields[k]??'';
   photoData=typeof draft.foto==='string'?draft.foto:'';
-  selectedTemplate=draft.modelo==='modelo3-minimal'?'modelo3-minimal':'preto-laranja';
+  selectedTemplate=['preto-laranja','modelo2-simples-preto','modelo3-minimal','modelo4-moderno-pb'].includes(draft.modelo)?draft.modelo:'preto-laranja';
   editingId=draft.editingId||null;$('foto').value='';
   $('photoStatus').textContent=photoData?'Foto do currículo recuperada':'Nenhuma foto selecionada';
   $('removePhoto').hidden=!photoData;$('editBanner').hidden=!editingId;
@@ -79,7 +79,9 @@ function updateDiscPage(){
 function fallbackObjective(d){return d.situacao==='experiencia'?`Busco uma oportunidade${d.vaga?' na área de '+d.vaga:''} para aplicar meus conhecimentos, aprender e contribuir com a equipe.`:`Busco minha primeira oportunidade${d.vaga?' na área de '+d.vaga:''} para desenvolver minhas habilidades, aprender e contribuir com dedicação e responsabilidade.`;}
 function cleanData(raw={}) {
   const data={...raw};
-  const allowed=['preto-laranja','modelo3-minimal'];
+  const allowed=['preto-laranja','modelo2-simples-preto','modelo3-minimal','modelo4-moderno-pb'];
+  // Registros antigos do modelo vermelho removido são preservados no Modelo 1.
+  if(data.modelo==='modelo2-vermelho') data.modelo='preto-laranja';
   if(!allowed.includes(data.modelo)) data.modelo='preto-laranja';
   return data;
 }
@@ -389,7 +391,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 const templateNames=[
  ['preto-laranja','Modelo 1','Preto, branco e cinza, com foto circular e seções organizadas'],
- ['modelo3-minimal','Modelo 3','Preto e branco minimalista, foto retangular e leitura objetiva']
+ ['modelo2-simples-preto','Modelo 2','Visual clean, foto circular e cabeçalho em preto e marrom'],
+ ['modelo3-minimal','Modelo 3','Preto e branco minimalista, foto retangular e leitura objetiva'],
+ ['modelo4-moderno-pb','Modelo 4','Preto e branco moderno, foto quadrada e linha vertical nas seções']
 ];
 function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());persistDraft();};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}

@@ -1,16 +1,17 @@
-MICROLINS — REMOÇÃO DO MODELO 2
+MICROLINS — MODELOS DE CURRÍCULO 1, 2, 3 E 4
 
-Este pacote mantém somente:
-- Modelo 1
-- Modelo 3
+Foram mantidos os Modelos 1 e 3 e adicionados:
+- Modelo 2: baseado no PDF "Currículo - Simples e preto" (foto circular à esquerda, nome e contatos à direita, visual preto/marrom e seções limpas).
+- Modelo 4: baseado no PDF "Preto e Branco Moderno Currículo Profissional" (cabeçalho cinza, foto quadrada, contatos ao lado e seções com linha vertical).
 
-O Modelo 2 foi removido da galeria e seus estilos específicos foram retirados.
-Currículos antigos que estiverem gravados como Modelo 2 passam a ser exibidos no Modelo 1 automaticamente. Os dados dos alunos são preservados.
+Os dados dos currículos continuam sendo preenchidos automaticamente nos quatro layouts.
+Os modelos novos usam IDs próprios para não confundir o Modelo 2 anterior que havia sido removido.
 
-Instalação:
-1. Extraia o ZIP.
-2. No repositório GitHub do site, substitua os arquivos index.html e app.js pelos deste pacote.
+INSTALAÇÃO
+1. Extraia este ZIP.
+2. No GitHub do projeto, substitua index.html e app.js pelos arquivos deste pacote.
 3. Faça Commit changes.
-4. Aguarde o deploy do Render.
+4. Aguarde o Render concluir o deploy.
+5. Atualize o site com Ctrl+F5.
 
-Observação: não apague config.js, logo-microlins.png ou outros arquivos do projeto.
+Não exclua config.js, logo-microlins.png, favicon ou demais arquivos existentes do projeto.

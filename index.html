@@ -761,6 +761,309 @@ button.light{background:#eaf1f8;color:#124a79}
  .resume[data-template="modelo3-minimal"] .mod-block p{font-size:9.5pt!important}
 }
 
+
+/* ===== Modelos adicionais baseados nos dois PDFs enviados ===== */
+
+/* Miniatura — Modelo 2: currículo simples preto, foto circular e diagonal escura. */
+.model-choice .thumb[data-template="modelo2-simples-preto"]{
+  display:block!important;position:relative!important;background:#f5f5f5!important;overflow:hidden!important;
+}
+.model-choice .thumb[data-template="modelo2-simples-preto"]::before{
+  content:"";position:absolute;left:0;top:0;width:42%;height:48%;
+  background:#352820;clip-path:polygon(0 0,100% 0,0 100%);
+}
+.model-choice .thumb[data-template="modelo2-simples-preto"] aside{
+  position:absolute!important;left:8px!important;top:36px!important;width:35%!important;height:82px!important;
+  padding:0!important;background:transparent!important;z-index:2!important;
+}
+.model-choice .thumb[data-template="modelo2-simples-preto"] .mock-photo{
+  position:absolute!important;left:8px!important;top:0!important;right:auto!important;
+  width:55px!important;height:55px!important;border:3px solid #fff!important;border-radius:50%!important;
+}
+.model-choice .thumb[data-template="modelo2-simples-preto"] .thumb-name{
+  position:absolute!important;left:78px!important;top:10px!important;width:calc(100% - 84px)!important;
+  color:#111!important;font-size:9px!important;font-weight:900!important;
+}
+.model-choice .thumb[data-template="modelo2-simples-preto"] .thumb-mini,
+.model-choice .thumb[data-template="modelo2-simples-preto"] .thumb-role{display:none!important}
+.model-choice .thumb[data-template="modelo2-simples-preto"] main{
+  position:absolute!important;left:12px!important;right:12px!important;top:112px!important;
+  width:auto!important;height:95px!important;padding:0!important;background:transparent!important;
+}
+
+/* Miniatura — Modelo 4: faixa cinza, foto quadrada e conteúdo em linha do tempo. */
+.model-choice .thumb[data-template="modelo4-moderno-pb"]{
+  display:block!important;position:relative!important;background:#fff!important;overflow:hidden!important;
+}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] aside{
+  position:absolute!important;inset:0 0 auto 0!important;height:82px!important;width:100%!important;
+  background:#ededed!important;padding:10px 8px 8px 70px!important;
+}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] .mock-photo{
+  position:absolute!important;left:9px!important;top:10px!important;right:auto!important;
+  width:53px!important;height:53px!important;border-radius:7px!important;border:0!important;
+}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] .thumb-name{
+  color:#111!important;font-size:9px!important;font-weight:900!important;width:100%!important;
+}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] .thumb-mini,
+.model-choice .thumb[data-template="modelo4-moderno-pb"] .thumb-role{display:none!important}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] main{
+  position:absolute!important;left:18px!important;right:10px!important;top:91px!important;
+  width:auto!important;height:116px!important;padding:0 0 0 12px!important;
+  border-left:2px solid #333!important;background:transparent!important;
+}
+.model-choice .thumb[data-template="modelo4-moderno-pb"] .mini-block{
+  border-radius:0!important;background:#f1f1f1!important;border:0!important;
+  padding:5px!important;margin-bottom:5px!important;
+}
+
+/* MODELO 2 — referência "Currículo - Simples e preto.pdf".
+   Foto circular à esquerda, nome e contatos à direita e seções limpas em uma coluna. */
+.resume[data-template="modelo2-simples-preto"]{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  min-height:1123px!important;background:#f7f7f7!important;color:#171717!important;
+  --accent:#191919;--ink:#252525;
+}
+.resume[data-template="modelo2-simples-preto"]::before{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  left:0!important;top:0!important;width:36%!important;height:230px!important;
+  background:#352820!important;clip-path:polygon(0 0,100% 0,0 100%)!important;
+}
+.resume[data-template="modelo2-simples-preto"]::after{display:none!important}
+.resume[data-template="modelo2-simples-preto"] .resume-head{
+  display:block!important;position:relative!important;z-index:1!important;
+  min-height:270px!important;padding:42px 38px 20px 285px!important;
+  background:#f7f7f7!important;border:0!important;
+}
+.resume[data-template="modelo2-simples-preto"] .resume-identity{
+  display:block!important;max-width:none!important;padding:0!important;
+}
+.resume[data-template="modelo2-simples-preto"] .resume-identity h2{
+  color:#111!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:39px!important;font-weight:900!important;line-height:1.08!important;
+  letter-spacing:-.035em!important;margin:0 0 12px!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo2-simples-preto"] .resume-topline{
+  color:#333!important;font-size:12px!important;line-height:1.45!important;
+  margin:0 0 8px!important;
+}
+.resume[data-template="modelo2-simples-preto"] .role-pill{
+  display:inline-block!important;background:#e9e9e9!important;color:#222!important;
+  border:0!important;border-radius:999px!important;padding:5px 11px!important;
+  font-size:9px!important;font-weight:800!important;
+}
+.resume[data-template="modelo2-simples-preto"] .photo-slot{
+  position:absolute!important;left:42px!important;top:42px!important;
+  width:205px!important;height:205px!important;justify-self:auto!important;
+}
+.resume[data-template="modelo2-simples-preto"] .resume-photo,
+.resume[data-template="modelo2-simples-preto"] .photo-placeholder{
+  display:block!important;width:205px!important;height:205px!important;max-width:205px!important;
+  max-height:205px!important;object-fit:cover!important;border-radius:50%!important;
+  border:0!important;outline:0!important;background:#e4e4e4!important;
+}
+.resume[data-template="modelo2-simples-preto"] .resume-body{
+  display:block!important;position:static!important;padding:0 48px 42px!important;
+  background:#f7f7f7!important;
+}
+.resume[data-template="modelo2-simples-preto"] .contact-block{
+  position:absolute!important;z-index:2!important;top:130px!important;left:285px!important;
+  right:42px!important;width:auto!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.resume[data-template="modelo2-simples-preto"] .contact-list{
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+  gap:5px!important;
+}
+.resume[data-template="modelo2-simples-preto"] .contact-item{
+  display:flex!important;flex-direction:row-reverse!important;align-items:center!important;
+  gap:7px!important;margin:0!important;padding:0!important;text-align:right!important;
+}
+.resume[data-template="modelo2-simples-preto"] .contact-bullet{display:none!important}
+.resume[data-template="modelo2-simples-preto"] .contact-item strong{display:none!important}
+.resume[data-template="modelo2-simples-preto"] .contact-item p{
+  color:#222!important;font-size:11px!important;line-height:1.35!important;
+  margin:0!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo2-simples-preto"] .mod-block{
+  display:block!important;margin:0 0 17px!important;padding:0 0 2px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;break-inside:avoid!important;
+}
+.resume[data-template="modelo2-simples-preto"] .mod-block h3{
+  color:#111!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:22px!important;font-weight:900!important;letter-spacing:-.02em!important;
+  line-height:1.15!important;margin:0 0 5px!important;padding:0!important;
+}
+.resume[data-template="modelo2-simples-preto"] .mod-block p{
+  color:#222!important;font-size:14px!important;line-height:1.32!important;
+  margin:0!important;white-space:pre-line!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo2-simples-preto"] .disc-result-box{
+  background:#fff!important;border:1px solid #ddd!important;color:#222!important;
+}
+
+/* MODELO 4 — referência "Preto e Branco Moderno".
+   Cabeçalho cinza com foto quadrada e seções em linha vertical. */
+.resume[data-template="modelo4-moderno-pb"]{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  min-height:1123px!important;background:#fff!important;color:#171717!important;
+  --accent:#161616;--ink:#292929;
+}
+.resume[data-template="modelo4-moderno-pb"]::before,
+.resume[data-template="modelo4-moderno-pb"]::after{display:none!important}
+.resume[data-template="modelo4-moderno-pb"] .resume-head{
+  display:block!important;position:relative!important;min-height:220px!important;
+  padding:35px 38px 25px 245px!important;background:#ededed!important;border:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-identity{
+  display:block!important;max-width:none!important;padding:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-identity h2{
+  color:#111!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:35px!important;font-weight:900!important;line-height:1.08!important;
+  letter-spacing:-.025em!important;margin:0 0 8px!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-topline{
+  color:#333!important;font-size:12px!important;line-height:1.4!important;margin:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .role-pill{
+  display:inline-block!important;background:#333!important;color:#fff!important;
+  border:0!important;border-radius:2px!important;padding:5px 9px!important;
+  margin-top:8px!important;font-size:9px!important;font-weight:800!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .photo-slot{
+  position:absolute!important;left:38px!important;top:34px!important;
+  width:170px!important;height:170px!important;justify-self:auto!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-photo,
+.resume[data-template="modelo4-moderno-pb"] .photo-placeholder{
+  display:block!important;width:170px!important;height:170px!important;max-width:170px!important;
+  max-height:170px!important;object-fit:cover!important;border-radius:7px!important;
+  border:0!important;outline:0!important;background:#ddd!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-body{
+  display:block!important;padding:25px 42px 40px 42px!important;background:#fff!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-block{
+  position:absolute!important;z-index:2!important;top:88px!important;left:245px!important;
+  right:38px!important;width:auto!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 16px!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-item{
+  display:block!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-bullet{display:none!important}
+.resume[data-template="modelo4-moderno-pb"] .contact-item strong{
+  display:inline!important;color:#111!important;font-size:10px!important;
+  font-weight:800!important;margin-right:5px!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-item p{
+  display:inline!important;color:#292929!important;font-size:10px!important;
+  line-height:1.35!important;margin:0!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block{
+  position:relative!important;display:block!important;margin:0 0 14px 18px!important;
+  padding:0 0 12px 25px!important;background:#f3f3f3!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  break-inside:avoid!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block)::before{
+  content:""!important;position:absolute!important;left:-19px!important;top:0!important;
+  bottom:-14px!important;width:2px!important;background:#222!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block)::after{
+  content:""!important;position:absolute!important;left:-23px!important;top:0!important;
+  width:10px!important;height:10px!important;background:#111!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block h3{
+  color:#111!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:15px!important;font-weight:900!important;letter-spacing:.02em!important;
+  line-height:1.2!important;margin:0 0 7px!important;padding:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block p{
+  color:#222!important;font-size:12px!important;line-height:1.4!important;
+  margin:0!important;white-space:pre-line!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .disc-result-box{
+  margin:14px 0 0 18px!important;border:1px solid #bbb!important;
+  border-radius:0!important;background:#f5f5f5!important;color:#222!important;
+}
+
+/* Responsividade dos novos modelos na tela. */
+@media(max-width:650px){
+ .resume[data-template="modelo2-simples-preto"] .resume-head{padding:210px 18px 18px!important;min-height:0!important}
+ .resume[data-template="modelo2-simples-preto"] .photo-slot{left:50%!important;top:20px!important;transform:translateX(-50%)!important;width:165px!important;height:165px!important}
+ .resume[data-template="modelo2-simples-preto"] .resume-photo,.resume[data-template="modelo2-simples-preto"] .photo-placeholder{width:165px!important;height:165px!important}
+ .resume[data-template="modelo2-simples-preto"] .resume-identity h2{font-size:28px!important}
+ .resume[data-template="modelo2-simples-preto"] .contact-block{position:static!important;margin:12px 0 0!important}
+ .resume[data-template="modelo2-simples-preto"] .contact-list{align-items:flex-start!important}
+ .resume[data-template="modelo2-simples-preto"] .contact-item{flex-direction:row!important;text-align:left!important}
+ .resume[data-template="modelo2-simples-preto"] .resume-body{padding:8px 22px 28px!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-head{padding:190px 18px 18px!important;min-height:0!important}
+ .resume[data-template="modelo4-moderno-pb"] .photo-slot{left:50%!important;top:18px!important;transform:translateX(-50%)!important;width:150px!important;height:150px!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-photo,.resume[data-template="modelo4-moderno-pb"] .photo-placeholder{width:150px!important;height:150px!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-identity h2{font-size:27px!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-block{position:static!important;margin:12px 0 0!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-list{grid-template-columns:1fr!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-body{padding:18px 18px 28px!important}
+}
+
+/* Impressão A4 dos novos modelos: preserva cabeçalho, fotos e alinhamento. */
+@media print{
+ .resume[data-template="modelo2-simples-preto"],
+ .resume[data-template="modelo4-moderno-pb"]{
+   width:210mm!important;max-width:none!important;min-height:297mm!important;
+   margin:0!important;box-shadow:none!important;overflow:visible!important;
+   print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;
+ }
+ .resume[data-template="modelo2-simples-preto"] .resume-head{
+   min-height:72mm!important;padding:10mm 10mm 5mm 76mm!important;
+ }
+ .resume[data-template="modelo2-simples-preto"]::before{
+   width:76mm!important;height:61mm!important;
+ }
+ .resume[data-template="modelo2-simples-preto"] .photo-slot{
+   left:11mm!important;top:10mm!important;width:54mm!important;height:54mm!important;
+ }
+ .resume[data-template="modelo2-simples-preto"] .resume-photo,
+ .resume[data-template="modelo2-simples-preto"] .photo-placeholder{
+   width:54mm!important;height:54mm!important;max-width:54mm!important;max-height:54mm!important;
+ }
+ .resume[data-template="modelo2-simples-preto"] .resume-identity h2{font-size:27pt!important}
+ .resume[data-template="modelo2-simples-preto"] .contact-block{
+   top:37mm!important;left:76mm!important;right:10mm!important;
+ }
+ .resume[data-template="modelo2-simples-preto"] .resume-body{padding:0 13mm 10mm!important}
+ .resume[data-template="modelo2-simples-preto"] .mod-block{margin-bottom:5mm!important}
+ .resume[data-template="modelo2-simples-preto"] .mod-block h3{font-size:16pt!important}
+ .resume[data-template="modelo2-simples-preto"] .mod-block p{font-size:10.5pt!important;line-height:1.35!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-head{
+   min-height:59mm!important;padding:9mm 9mm 5mm 65mm!important;
+ }
+ .resume[data-template="modelo4-moderno-pb"] .photo-slot{
+   left:10mm!important;top:8mm!important;width:45mm!important;height:45mm!important;
+ }
+ .resume[data-template="modelo4-moderno-pb"] .resume-photo,
+ .resume[data-template="modelo4-moderno-pb"] .photo-placeholder{
+   width:45mm!important;height:45mm!important;max-width:45mm!important;max-height:45mm!important;
+ }
+ .resume[data-template="modelo4-moderno-pb"] .resume-identity h2{font-size:24pt!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-block{
+   top:23mm!important;left:65mm!important;right:9mm!important;
+ }
+ .resume[data-template="modelo4-moderno-pb"] .resume-body{padding:6mm 10mm 9mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block{margin-bottom:4mm!important;padding-bottom:3mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block h3{font-size:10.5pt!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block p,
+ .resume[data-template="modelo4-moderno-pb"] .contact-item p{font-size:9pt!important;line-height:1.32!important}
+}
+
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Crie sua conta gratuitamente para montar e salvar seus currículos. O download em PDF é liberado por código ou pagamento confirmado.</p><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>
