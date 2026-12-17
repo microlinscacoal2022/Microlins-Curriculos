@@ -586,6 +586,31 @@ button.light{background:#eaf1f8;color:#124a79}
  .resume .disc-result-box{break-inside:avoid!important;page-break-inside:avoid!important}
 }
 
+
+/* AJUSTE FINAL: foto única, moldura externa e divisão simétrica das colunas */
+.resume{border:1px solid #cbd8e5!important;border-radius:3px!important;}
+.resume .photo-slot{width:104px!important;height:104px!important;display:block!important;overflow:visible!important;}
+.resume .photo-slot img.resume-photo{display:block!important;width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important;object-fit:cover!important;object-position:center!important;border:4px solid #fff!important;outline:2px solid #a9c8e2!important;border-radius:50%!important;background:#edf4fa!important;}
+.resume .photo-slot .photo-placeholder[hidden],
+.resume .photo-slot img[hidden],
+.resume .photo-slot[hidden]{display:none!important;}
+.resume .photo-slot .photo-placeholder:not([hidden]){display:grid!important;place-items:center!important;width:104px!important;height:104px!important;border:4px solid #fff!important;outline:2px solid #a9c8e2!important;border-radius:50%!important;}
+.resume[data-template='azul']{border:1px solid #c8d7e5!important;}
+.resume[data-template='azul'] .resume-head{grid-template-columns:minmax(0,1fr) 120px!important;align-items:center!important;padding:28px 34px!important;}
+.resume[data-template='azul'] .resume-body{grid-template-columns:minmax(0,34%) minmax(0,66%)!important;align-items:stretch!important;padding:0 28px 28px!important;}
+.resume[data-template='azul'] .resume-col:first-child{background:#edf4fa!important;border-right:1px solid #cfdae5!important;padding:22px 18px 26px!important;min-height:100%!important;}
+.resume[data-template='azul'] .resume-col:last-child{background:#fff!important;padding:22px 20px 26px!important;min-height:100%!important;}
+.resume[data-template='azul'] .mod-block{border-bottom:1px solid #d8e2eb!important;padding:0 0 14px!important;margin:0 0 16px!important;}
+.resume[data-template='azul'] .mod-block:last-child{margin-bottom:0!important;}
+@media print{
+ .resume{border:1px solid #cbd8e5!important;border-radius:0!important;}
+ .resume .photo-slot{width:31mm!important;height:31mm!important;}
+ .resume .photo-slot img.resume-photo,.resume .photo-slot .photo-placeholder:not([hidden]){width:31mm!important;height:31mm!important;max-width:31mm!important;max-height:31mm!important;}
+ .resume[data-template='azul'] .resume-head{grid-template-columns:minmax(0,1fr) 35mm!important;padding:8mm 9mm!important;}
+ .resume[data-template='azul'] .resume-body{grid-template-columns:minmax(0,34%) minmax(0,66%)!important;align-items:stretch!important;padding:0 7mm 7mm!important;}
+ .resume[data-template='azul'] .resume-col:first-child{padding:5mm 4mm!important;border-right:1px solid #cfdae5!important;}
+ .resume[data-template='azul'] .resume-col:last-child{padding:5mm 4mm 5mm 5mm!important;}
+}
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Acesso exclusivo para alunos da Microlins. Entre com seu cadastro autorizado para criar e salvar seu currículo.</p><div class="auth-lock">🔒 Acesso liberado somente para e-mails de alunos autorizados pela escola.</div><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>
