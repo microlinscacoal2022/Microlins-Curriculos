@@ -1,8 +1,13 @@
-MICROLINS - MODELO 1 ATUALIZADO
+MICROLINS - MODELOS 1, 2 E 3
 
-1. Extraia este ZIP.
+O pacote mantém o Modelo 1 e adiciona:
+- Modelo 2: layout vermelho, branco e preto com coluna lateral, baseado no PDF Atendente de Restaurante.
+- Modelo 3: layout minimalista preto, branco e cinza, com foto retangular, baseado no PDF moderno simples.
+
+Instalação:
+1. Extraia o ZIP.
 2. Substitua index.html e app.js no repositório GitHub.
-3. Aguarde o deploy do Render.
+3. Faça Commit changes e aguarde o deploy do Render.
 4. Atualize o site com Ctrl+F5.
 
-Todos os currículos salvos passam a ser exibidos no Modelo 1, mantendo os dados existentes. O campo Idiomas foi acrescentado ao formulário; currículos antigos sem esse dado apenas não exibem a seção.
+Novos currículos começam no Modelo 1. Currículos salvos que já tenham um dos três identificadores mantêm seu modelo; registros com modelos antigos removidos são convertidos para Modelo 1, sem apagar os dados.
