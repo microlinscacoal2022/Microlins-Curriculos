@@ -1,7 +1,7 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from './config.js';
 const $=id=>document.getElementById(id);
-const keys=['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','cursos','habilidades','perfil','extras'];
+const keys=['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','idiomas','cursos','habilidades','perfil','extras'];
 const client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 // Estilos do quadro DISC aplicados aos três modelos disponíveis.
 const discCss=document.createElement('style');
@@ -88,7 +88,11 @@ function renderResume(container,raw){
   ].filter(Boolean).join(' • ');
   set('subtitulo',topo);
   root.querySelector('.resume-topline').hidden=!topo;
-  for(const key of ['endereco','cidade','estado','cep','telefone','email','nacionalidade','estadoCivil','cnh']){
+  const localidade=[field('cidade'),field('estado'),field('cep')].filter(Boolean).join(' - ');
+  set('localidade',localidade);
+  const localNode=root.querySelector('[data-r="localidade"]');
+  if(localNode)localNode.closest('.contact-item').hidden=!localidade;
+  for(const key of ['endereco','telefone','email']){
     set(key,field(key));
     const node=root.querySelector(`[data-r="${key}"]`);
     if(node)node.closest('.contact-item').hidden=!field(key);
@@ -108,6 +112,7 @@ function renderResume(container,raw){
   setSection('habilidades',field('habilidades'));
   setSection('perfil',field('perfil'));
   setSection('extras',field('extras'));
+  setSection('idiomas',field('idiomas'));
   const contacts=root.querySelector('.contact-list');
   const contactSection=contacts?.closest('.mod-block');
   if(contactSection)contactSection.hidden=!Array.from(contacts.querySelectorAll('.contact-item')).some(el=>!el.hidden);
@@ -346,7 +351,7 @@ window.addEventListener('afterprint',()=>{
 });
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
 
-const templateNames=[['preto-laranja','Modelo 1','Modelo oficial da Microlins: cabeçalho marcante, detalhes quentes e seções bem definidas']];
+const templateNames=[['preto-laranja','Modelo 1','Visual preto, branco e cinza, com foto, contatos e seções organizadas']];
 function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
 $('goModels').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};

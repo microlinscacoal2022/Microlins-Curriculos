@@ -1,13 +1,8 @@
-ATUALIZAÇÃO DO GERADOR DE CURRÍCULOS MICROLINS
+MICROLINS - MODELO 1 ATUALIZADO
 
-1. Substitua app.js e index.html no repositório GitHub.
-2. Não apague nem substitua config.js, logo-microlins.png, teste-disc.html ou os demais arquivos já existentes.
-3. Faça Commit changes e aguarde a publicação no Render.
+1. Extraia este ZIP.
+2. Substitua index.html e app.js no repositório GitHub.
+3. Aguarde o deploy do Render.
+4. Atualize o site com Ctrl+F5.
 
-O que mudou:
-- Qualquer pessoa pode criar conta e entrar.
-- Criar, preencher e salvar currículos continua disponível após o login.
-- O download em PDF continua bloqueado até a liberação por código ou pagamento confirmado.
-- As prévias dos currículos exibem marca d'água personalizada com o nome da conta.
-
-Observação: a marca d'água dificulta o uso de capturas de tela como cópia limpa, mas nenhum site consegue impedir totalmente capturas feitas pelo sistema operacional ou por outro dispositivo. A liberação de PDF deve continuar validada no Supabase/Edge Functions, não apenas no JavaScript do navegador.
+Todos os currículos salvos passam a ser exibidos no Modelo 1, mantendo os dados existentes. O campo Idiomas foi acrescentado ao formulário; currículos antigos sem esse dado apenas não exibem a seção.
