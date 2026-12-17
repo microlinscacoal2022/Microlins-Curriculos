@@ -1,7 +1,7 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from './config.js';
 const $=id=>document.getElementById(id);
-const keys=['nome','cidade','telefone','email','idade','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','cursos','habilidades','perfil','extras'];
+const keys=['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','vaga','situacao','formacao','periodo','instituicao','objetivo','experiencia','cursos','habilidades','perfil','extras'];
 const client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 // Estilos do quadro DISC para os seis modelos, sem alterar seus temas de cores.
 const discCss=document.createElement('style');
@@ -20,7 +20,7 @@ document.head.append(discCss);
 
 let paymentResumeId=null, paymentPixKey="", lastAdminCode="", exportAllowed=false;
 let isAdmin=false, adminRows=[], adminOffset=0, adminHasMore=false, adminViewing=null;
-let user=null, rows=[], editingId=null, viewingId=null, photoData='',selectedTemplate='azul',discResult=null,accountDisc=null,discSaving=false;
+let user=null, rows=[], editingId=null, viewingId=null, photoData='',selectedTemplate='azul',discResult=null,accountDisc=null,discSaving=false,accessCheckSequence=0;
 const msg=(id,s)=>{$(id).textContent=s;};
 const displayName=u=>{const name=u?.user_metadata?.full_name||u?.user_metadata?.name;return String(name||u?.email?.split('@')[0]||'Usuário').trim().slice(0,80);};
 const updateUsername=()=>{$('sidebarUsername').textContent=displayName(user);};
@@ -79,12 +79,14 @@ function renderResume(container,raw){
   ].filter(Boolean).join(' • ');
   set('subtitulo',topo);
   root.querySelector('.resume-topline').hidden=!topo;
-  for(const key of ['cidade','telefone','email']){
+  for(const key of ['endereco','cidade','estado','cep','telefone','email','nacionalidade','estadoCivil','cnh']){
     set(key,field(key));
     const node=root.querySelector(`[data-r="${key}"]`);
     if(node)node.closest('.contact-item').hidden=!field(key);
   }
   setSection('idade',field('idade')?`${field('idade')} anos`:'');
+  const birth=field('nascimento')?new Date(field('nascimento')+'T00:00:00').toLocaleDateString('pt-BR'):'';
+  setSection('nascimento',birth);
   const formation=[
     field('formacao'),
     field('periodo')&&`Período: ${field('periodo')}`,
@@ -150,13 +152,34 @@ function requireDisc(messageId='editorMessage'){
  navigate('disc');return false;
 }
 function navigate(page){
- if(['modelos','visualizar'].includes(page)&&!hasDisc()){
-  msg('discPageStatus','Para continuar, conclua primeiro as 24 perguntas do teste DISC.');
-  page='disc';
- }
+
  if(page==='admin'&&!isAdmin)page='criar';
- const valid=['criar','disc','modelos','visualizar','salvos','admin','pagamento'].includes(page)?page:'criar';$('pageCriar').hidden=valid!=='criar';$('pageDisc').hidden=valid!=='disc';$('pageModelos').hidden=valid!=='modelos';$('pageVisualizar').hidden=valid!=='visualizar';$('pageSalvos').hidden=valid!=='salvos';$('pageAdmin').hidden=valid!=='admin';$('pagePagamento').hidden=valid!=='pagamento';if(valid==='admin'&&isAdmin&&!adminRows.length)loadAdmin(true);document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===valid);b.setAttribute('aria-current',b.dataset.page===valid?'page':'false');});if(location.hash!=='#'+valid)history.replaceState(null,'','#'+valid);window.scrollTo(0,0);}
-function authScreen(){const logged=!!user;$('authScreen').hidden=logged;$('workspace').hidden=!logged;if(logged){checkAdmin();msg('authstatus',`Conectado: ${user.email}`);updateUsername();syncAccountDisc();}else{isAdmin=false;adminRows=[];adminViewing=null;$('navAdmin').hidden=true;$('pageAdmin').hidden=true;$('authPassword').value='';accountDisc=null;discResult=null;resetEditor();updateDiscPage();rows=[];viewingId=null;$('savedViewer').hidden=true;}}
+ const valid=['inicio','criar','disc','modelos','visualizar','salvos','admin','pagamento'].includes(page)?page:'modelos';$('pageInicio').hidden=valid!=='inicio';$('pageCriar').hidden=valid!=='criar';$('pageDisc').hidden=valid!=='disc';$('pageModelos').hidden=valid!=='modelos';$('pageVisualizar').hidden=valid!=='visualizar';$('pageSalvos').hidden=valid!=='salvos';$('pageAdmin').hidden=valid!=='admin';$('pagePagamento').hidden=valid!=='pagamento';if(valid==='admin'&&isAdmin&&!adminRows.length)loadAdmin(true);document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===valid);b.setAttribute('aria-current',b.dataset.page===valid?'page':'false');});if(location.hash!=='#'+valid)history.replaceState(null,'','#'+valid);window.scrollTo(0,0);}
+async function authScreen(){
+ const logged=!!user;
+ if(!logged){accessCheckSequence++;$('authScreen').hidden=false;$('workspace').hidden=true;isAdmin=false;adminRows=[];adminViewing=null;$('navAdmin').hidden=true;$('pageAdmin').hidden=true;$('authPassword').value='';accountDisc=null;discResult=null;resetEditor();updateDiscPage();rows=[];viewingId=null;$('savedViewer').hidden=true;return;}
+ const seq=++accessCheckSequence, current=user;
+ $('authScreen').hidden=true;$('workspace').hidden=true;msg('authmessage','Verificando acesso de aluno...');
+ let allowed=false;
+ try{
+  const admin=await client.rpc('is_curriculos_admin');
+  if(admin.data===true)allowed=true;
+  if(!allowed){
+   const {data,error}=await client.from('alunos_autorizados').select('email').eq('email',String(current.email||'').toLowerCase()).eq('ativo',true).maybeSingle();
+   if(error)throw error;
+   allowed=!!data;
+  }
+ }catch(error){
+  if(seq!==accessCheckSequence)return;
+  await client.auth.signOut();user=null;$('authScreen').hidden=false;$('workspace').hidden=true;
+  msg('authmessage','Não foi possível validar sua matrícula. A escola precisa instalar a atualização de acesso de alunos no Supabase.');
+  return;
+ }
+ if(seq!==accessCheckSequence||user?.id!==current.id)return;
+ if(!allowed){await client.auth.signOut();user=null;$('authScreen').hidden=false;$('workspace').hidden=true;msg('authmessage','Acesso exclusivo para alunos autorizados da Microlins. Solicite à secretaria a liberação do seu e-mail.');return;}
+ $('authScreen').hidden=true;$('workspace').hidden=false;checkAdmin();msg('authstatus',`Acesso de aluno confirmado: ${current.email}`);updateUsername();syncAccountDisc();
+ navigate('modelos');
+}
 function selectedCard(row){const card=document.createElement('div');card.className='saved-card';const title=document.createElement('h3');title.textContent=row.nome||'Currículo';const date=document.createElement('small');date.textContent=`Salvo em ${new Date(row.updated_at||Date.now()).toLocaleDateString('pt-BR')}`;const btn=document.createElement('div');btn.className='actions';const open=document.createElement('button');open.textContent='Visualizar';open.onclick=()=>showSaved(row.id);const edit=document.createElement('button');edit.className='light';edit.textContent='Editar';edit.onclick=()=>editSaved(row.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>deleteSaved(row.id);btn.append(open,edit,del);card.append(title,date,btn);return card;}
 function renderList(){const list=$('savedList');list.replaceChildren();if(!rows.length){const p=document.createElement('p');p.textContent='Você ainda não tem currículos salvos. Clique em Criar currículo para começar.';list.append(p);}else rows.forEach(r=>list.append(selectedCard(r)));}
 async function refresh(){
@@ -224,7 +247,7 @@ function updateDiscStatus(){
   const top=Math.max(...Object.values(accountDisc.scores));
   const winners=Object.keys(names).filter(k=>accountDisc.scores[k]===top);
   status.textContent='✓ DISC concluído e salvo na sua conta. Perfil predominante: '+winners.map(k=>`${names[k]} (${accountDisc.scores[k]}%)`).join(' e ')+'. O resultado será usado automaticamente em todos os currículos.';
- }else status.textContent='Teste obrigatório pendente. Responda uma vez às 24 perguntas. O resultado ficará salvo na sua conta para os próximos currículos.';
+ }else status.textContent='Opcional: responda às 24 perguntas se quiser incluir seu perfil comportamental nos currículos.';
 }
 window.addEventListener('message',async event=>{
  if(event.origin!==location.origin||event.source!==$('discFrame').contentWindow)return;
@@ -250,7 +273,7 @@ $('signin').onclick=()=>submitAuth('signIn');$('signup').onclick=()=>submitAuth(
 $('forgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return msg('authmessage','Informe seu e-mail para recuperar a senha.');const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});msg('authmessage',error?error.message:'Se o e-mail estiver cadastrado, você receberá instruções.');};
 $('logout').onclick=async()=>{await client.auth.signOut();user=null;authScreen();history.replaceState(null,'',location.pathname);};
 $('navAdmin').onclick=()=>{if(isAdmin)navigate('admin')};$('adminRefresh').onclick=()=>loadAdmin(true);$('adminMore').onclick=()=>loadAdmin(false);$('adminSearch').oninput=renderAdminList;$('adminClose').onclick=()=>{$('adminViewer').hidden=true;adminViewing=null};$('adminPrint').onclick=()=>{if(adminViewing)printResume('adminMount')};
-$('navDisc').onclick=()=>navigate('disc');$('goDisc').onclick=()=>navigate('disc');$('navCriar').onclick=()=>{if(editingId)resetEditor();navigate('criar');};$('navModelos').onclick=()=>{if(!requireDisc())return;buildGallery();navigate('modelos');};$('navVisualizar').onclick=()=>{if(!requireDisc())return;renderChosen();navigate('visualizar');};$('navSalvos').onclick=()=>navigate('salvos');$('cancelEdit').onclick=()=>{resetEditor();navigate('criar');};$('newResume').onclick=()=>resetEditor();
+$('navDisc').onclick=()=>navigate('disc');$('goDisc').onclick=()=>navigate('disc');$('navCriar').onclick=()=>{if(editingId)resetEditor();navigate('criar');};$('navModelos').onclick=()=>{buildGallery();navigate('modelos');};$('navVisualizar').onclick=()=>{renderChosen();navigate('visualizar');};$('navSalvos').onclick=()=>navigate('salvos');$('cancelEdit').onclick=()=>{resetEditor();navigate('criar');};$('newResume').onclick=()=>resetEditor();
 for(const k of keys)$(k).addEventListener('input',()=>renderResume($('previewMount'),values()));
 $('foto').onchange=async()=>{const file=$('foto').files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return msg('editorMessage','Escolha uma foto JPG, PNG ou WEBP.');if(file.size>12*1024*1024)return msg('editorMessage','A foto deve ter até 12 MB.');const read=()=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});try{const src=await read();const im=new Image();im.src=src;await im.decode();const side=460,ratio=Math.min(1,side/Math.max(im.width,im.height));const canvas=document.createElement('canvas');canvas.width=Math.round(im.width*ratio);canvas.height=Math.round(im.height*ratio);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL('image/jpeg',.76);$('photoStatus').textContent='Foto adicionada';$('removePhoto').hidden=false;msg('editorMessage','Foto pronta para salvar.');renderResume($('previewMount'),values());}catch(e){msg('editorMessage','Não foi possível abrir a foto. Tente outra imagem.');}};
 $('removePhoto').onclick=()=>{photoData='';$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';renderResume($('previewMount'),values());};
@@ -259,7 +282,6 @@ async function saveCloudResume(openPayment=false){
  if(!user||resumeSaving)return;
  const d=values(), messageId=openPayment?'chosenMessage':'editorMessage';
  if(!d.nome){msg(messageId,'Preencha o nome completo antes de salvar.');if(openPayment)navigate('criar');return;}
- if(!requireDisc(messageId))return;
  const owner=user.id, payload={nome:d.nome,conteudo:d,usuario_id:owner};
  resumeSaving=true;
  const buttons=['saveCloud','saveChosen','printChosen'];buttons.forEach(id=>$(id).disabled=true);
@@ -276,7 +298,7 @@ async function saveCloudResume(openPayment=false){
  finally{resumeSaving=false;buttons.forEach(id=>$(id).disabled=false);}
 }
 $('saveCloud').onclick=()=>saveCloudResume(false); $('saveChosen').onclick=()=>saveCloudResume(false);
-$('closeSaved').onclick=()=>{$('savedViewer').hidden=true;viewingId=null;};$('printSaved').onclick=()=>gateExport(viewingId);$('pdf').onclick=()=>{if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de gerar o PDF.');if(!requireDisc())return;renderResume($('previewMount'),values());msg('editorMessage','Salve o currículo para liberar o PDF por Pix ou código.');};$('editSaved').onclick=()=>editSaved(viewingId);
+$('closeSaved').onclick=()=>{$('savedViewer').hidden=true;viewingId=null;};$('printSaved').onclick=()=>gateExport(viewingId);$('pdf').onclick=()=>{if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de gerar o PDF.');renderResume($('previewMount'),values());msg('editorMessage','Salve o currículo para liberar o PDF por Pix ou código.');};$('editSaved').onclick=()=>editSaved(viewingId);
 function printResume(id){
  if($(id).querySelector('.protected-resume'))return;
  // Mantém somente o documento selecionado na área de impressão.
@@ -287,11 +309,12 @@ function printResume(id){
 window.addEventListener('afterprint',()=>{exportAllowed=false;document.body.classList.remove('print-authorized');$('previewMount').hidden=false;$('savedMount').hidden=false;$('selectedMount').hidden=false;$('adminMount').hidden=false;document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));});
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
 
-const templateNames=[['azul','Azul do portal','Identidade azul e branca'],['cinza-laranja','Cinza e laranja','Designer gráfico moderno'],['verde','Verde escuro','Clássico com foto'],['preto-laranja','Preto e laranja','Profissional de destaque'],['preto-branco','Preto e branco','Simples sem foto'],['preto-cinza','Preto e cinza','Jovem aprendiz minimalista']];
+const templateNames=[['verde','Executivo Verde','Clássico elegante com foto'],['azul','Clássico Azul','Profissional e institucional'],['cinza-laranja','Moderno Minimalista','Visual contemporâneo'],['preto-branco','ATS Profissional','Limpo e fácil de ler por sistemas'],['preto-cinza','Jovem Aprendiz','Ideal para primeira oportunidade'],['preto-laranja','Destaque Criativo','Contraste moderno e marcante']];
 function buildGallery(){const gallery=$('modelGallery');gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
-$('goModels').onclick=()=>{if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de escolher o modelo.');if(!requireDisc())return;buildGallery();navigate('modelos');};
-$('previewChosen').onclick=()=>{if(!requireDisc())return;renderChosen();navigate('visualizar');};
+$('goModels').onclick=()=>{if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};
+$('previewChosen').onclick=()=>navigate('inicio');
+$('createNewChoice').onclick=()=>navigate('criar');$('backToModelsFromStart').onclick=()=>navigate('modelos');
 $('returnToForm').onclick=()=>navigate('criar');
 $('changeModel').onclick=()=>{buildGallery();navigate('modelos');};
 $('backToForm').onclick=()=>navigate('criar');
@@ -493,6 +516,7 @@ window.addEventListener('keydown',e=>{
 });
 client.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){setTimeout(async()=>{const pass=prompt('Digite uma nova senha com pelo menos 6 caracteres:');if(pass===null)return;if(pass.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');const {error}=await client.auth.updateUser({password:pass});alert(error?error.message:'Senha atualizada com sucesso.');},0);}
- const previous=user?.id;user=session?.user||null;if(previous!==user?.id){paymentResumeId=null;isAdmin=false;adminRows=[];$('navAdmin').hidden=true;}authScreen();if(user&&previous!==user.id){resetEditor();navigate('criar');setTimeout(()=>refresh(),0);}else if(user){renderResume($('previewMount'),values());}
+ const previous=user?.id;user=session?.user||null;if(previous!==user?.id){paymentResumeId=null;isAdmin=false;adminRows=[];$('navAdmin').hidden=true;}
+ void authScreen().then(()=>{if(user&&!$('workspace').hidden){resetEditor();navigate('modelos');void refresh();}});
 });
-resetEditor();const {data:{user:verifiedUser}}=await client.auth.getUser();user=verifiedUser||null;authScreen();if(user){resetEditor();navigate('criar');await refresh();}
+resetEditor();const {data:{user:verifiedUser}}=await client.auth.getUser();user=verifiedUser||null;await authScreen();if(user&&!$('workspace').hidden){resetEditor();navigate('modelos');await refresh();}
