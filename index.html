@@ -417,6 +417,175 @@ button.light{background:#eaf1f8;color:#124a79}
 .model-choice .thumb[data-template='preto-laranja'] main{background:#fff!important;border-left:5px solid #d87522}
 .model-choice .thumb[data-template='preto-laranja'] .mini-block{border:0;border-left:3px solid #e58a3c;border-radius:0;background:#f7f8f9}
 
+
+
+/* ===== Ajuste final de uniformidade dos seis currículos ===== */
+.resume{
+  width:100%!important;max-width:794px!important;min-height:1123px!important;
+  margin:0 auto!important;background:#fff!important;color:#26384a!important;
+  overflow:visible!important;font-family:Arial,Helvetica,sans-serif!important;
+  box-shadow:0 5px 22px rgba(20,48,76,.13)!important;
+}
+.resume .resume-head{
+  box-sizing:border-box!important;min-height:150px!important;max-height:none!important;
+  align-items:center!important;gap:22px!important;padding:27px 34px!important;
+}
+.resume .resume-identity{min-width:0!important;max-width:none!important;padding:0!important}
+.resume .resume-identity h2{
+  font-family:Arial,Helvetica,sans-serif!important;font-size:30px!important;
+  line-height:1.12!important;letter-spacing:.01em!important;margin:0 0 9px!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.resume .resume-topline{font-size:11px!important;line-height:1.45!important;margin:0 0 10px!important;letter-spacing:.02em!important}
+.resume .role-pill{font-size:10px!important;line-height:1.3!important;padding:7px 12px!important;margin:0!important;max-width:100%!important;white-space:normal!important}
+.resume .photo-slot{position:relative!important;inset:auto!important;justify-self:end!important;align-self:center!important;flex:0 0 auto!important}
+.resume .resume-photo,.resume .photo-placeholder{
+  display:block!important;width:96px!important;height:96px!important;max-width:96px!important;
+  object-fit:cover!important;border-radius:50%!important;border:4px solid #fff!important;
+  outline:2px solid #b8cde0!important;box-shadow:0 3px 12px rgba(20,48,76,.15)!important;
+}
+.resume .photo-slot[hidden],.resume .resume-topline[hidden],.resume .role-pill[hidden],.resume .mod-block[hidden],.resume .contact-item[hidden]{display:none!important}
+.resume .resume-body{box-sizing:border-box!important;min-width:0!important;align-items:start!important}
+.resume .resume-col{box-sizing:border-box!important;min-width:0!important;align-content:start!important}
+.resume .mod-block{
+  min-width:0!important;margin:0 0 16px!important;padding:0 0 13px!important;
+  border:0!important;border-bottom:1px solid #e1e7ed!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;break-inside:avoid!important;
+  page-break-inside:avoid!important;
+}
+.resume .mod-block h3{
+  margin:0 0 7px!important;padding:0!important;background:transparent!important;
+  border:0!important;border-radius:0!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:10px!important;line-height:1.35!important;font-weight:800!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;
+}
+.resume .mod-block p,.resume .contact-item p{
+  margin:0!important;font-size:12px!important;line-height:1.52!important;
+  color:var(--ink,#34475a)!important;white-space:pre-line!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.resume .contact-list{display:grid!important;gap:8px!important}
+.resume .contact-item{display:flex!important;align-items:flex-start!important;gap:8px!important;min-width:0!important}
+.resume .contact-item>div{min-width:0!important;flex:1!important}
+.resume .contact-item strong{display:block!important;font-size:9px!important;line-height:1.3!important;letter-spacing:.07em!important;margin:0 0 2px!important;text-transform:uppercase!important;color:var(--accent,#174d78)!important}
+.resume .contact-bullet{width:17px!important;height:17px!important;flex:0 0 17px!important;font-size:10px!important;margin:0!important}
+.resume .disc-result-box{grid-column:1/-1!important;min-width:0!important;margin:2px 0 0!important;padding:12px 14px!important;border:1px solid #e1e7ed!important;border-left:3px solid var(--accent,#174d78)!important;border-radius:8px!important;background:#f8fafc!important;break-inside:avoid!important}
+.resume .disc-result-box h3{font-size:10px!important;margin:0 0 5px!important;color:var(--accent,#174d78)!important}
+.resume .disc-all-scores{font-size:10px!important;gap:2px 0!important}
+.resume .disc-result-box p{font-size:10px!important;line-height:1.45!important}
+.resume .disc-result-box small{font-size:8px!important}
+
+/* Azul Profissional: barra lateral clara e conteúdo principal amplo. */
+.resume[data-template='azul']{--accent:#175b91;--ink:#334b62;background:#fff!important}
+.resume[data-template='azul']::before,.resume[data-template='azul']::after{display:none!important}
+.resume[data-template='azul'] .resume-head{display:grid!important;grid-template-columns:minmax(0,1fr) 105px!important;background:#104d7c!important;border:0!important;border-bottom:5px solid #65b5e8!important}
+.resume[data-template='azul'] .resume-body{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,68%)!important;gap:0!important;padding:0 28px 28px!important}
+.resume[data-template='azul'] .resume-col:first-child{display:block!important;background:#edf4fa!important;padding:20px 16px!important}
+.resume[data-template='azul'] .resume-col:last-child{display:block!important;background:#fff!important;padding:20px 8px 10px 24px!important}
+.resume[data-template='azul'] .mod-block h3{color:#175b91!important}
+.resume[data-template='azul'] .contact-bullet{background:#dcebf7!important;color:#175b91!important}
+
+/* Essencial Minimalista: centralizado, leve e com duas colunas limpas. */
+.resume[data-template='verde']{--accent:#28796e;--ink:#405752;background:#fff!important}
+.resume[data-template='verde']::before,.resume[data-template='verde']::after{display:none!important}
+.resume[data-template='verde'] .resume-head{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;background:#fff!important;border-bottom:1px solid #dce9e6!important;padding:25px 38px 18px!important}
+.resume[data-template='verde'] .photo-slot{order:0!important;margin:0 0 12px!important}
+.resume[data-template='verde'] .resume-identity{order:1!important;width:100%!important;text-align:center!important}
+.resume[data-template='verde'] .resume-identity h2{color:#24443e!important;font-size:29px!important}
+.resume[data-template='verde'] .resume-topline{color:#657d77!important}
+.resume[data-template='verde'] .role-pill{background:#eaf4f1!important;color:#286d63!important}
+.resume[data-template='verde'] .resume-body{display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,66%)!important;gap:0!important;padding:0 34px 30px!important}
+.resume[data-template='verde'] .resume-col:first-child{display:block!important;padding:20px 16px!important;background:#f4f8f6!important}
+.resume[data-template='verde'] .resume-col:last-child{display:block!important;padding:20px 8px 10px 24px!important}
+.resume[data-template='verde'] .mod-block h3{color:#28796e!important}
+.resume[data-template='verde'] .contact-bullet{background:#e1efeb!important;color:#28796e!important}
+
+/* Duas Colunas: painel neutro com detalhe âmbar e cabeçalho carvão. */
+.resume[data-template='cinza-laranja']{--accent:#a96020;--ink:#3d4852;background:#fff!important}
+.resume[data-template='cinza-laranja']::before,.resume[data-template='cinza-laranja']::after{display:none!important}
+.resume[data-template='cinza-laranja'] .resume-head{display:grid!important;grid-template-columns:minmax(0,1fr) 105px!important;background:#2b3a49!important;border:0!important;border-bottom:5px solid #d79a50!important}
+.resume[data-template='cinza-laranja'] .resume-body{display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,66%)!important;gap:0!important;padding:0 28px 28px!important}
+.resume[data-template='cinza-laranja'] .resume-col:first-child{display:block!important;background:#f1f3f5!important;padding:20px 16px!important}
+.resume[data-template='cinza-laranja'] .resume-col:last-child{display:block!important;padding:20px 8px 10px 24px!important}
+.resume[data-template='cinza-laranja'] .mod-block h3{color:#a96020!important}
+.resume[data-template='cinza-laranja'] .contact-bullet{background:#f4e7d7!important;color:#9d5d22!important}
+
+/* Clássico ATS: sem foto, uma coluna e leitura linear. */
+.resume[data-template='preto-branco']{--accent:#263d55;--ink:#303b47;background:#fff!important}
+.resume[data-template='preto-branco']::before,.resume[data-template='preto-branco']::after{display:none!important}
+.resume[data-template='preto-branco'] .resume-head{display:block!important;background:#fff!important;padding:32px 42px 18px!important;border:0!important;border-bottom:2px solid #263d55!important;text-align:left!important}
+.resume[data-template='preto-branco'] .photo-slot{display:none!important}
+.resume[data-template='preto-branco'] .resume-identity h2{font-family:Georgia,serif!important;color:#1e344b!important;font-size:32px!important}
+.resume[data-template='preto-branco'] .resume-topline{color:#526273!important}
+.resume[data-template='preto-branco'] .role-pill{background:transparent!important;color:#263d55!important;border-left:3px solid #263d55!important;border-radius:0!important;box-shadow:none!important;padding:3px 10px!important}
+.resume[data-template='preto-branco'] .resume-body{display:block!important;padding:12px 42px 30px!important}
+.resume[data-template='preto-branco'] .resume-col{display:contents!important}
+.resume[data-template='preto-branco'] .mod-block{display:block!important;padding:11px 0!important;margin:0!important;border-bottom:1px solid #e0e5e9!important}
+.resume[data-template='preto-branco'] .mod-block h3{color:#263d55!important}
+
+/* Trajetória: barra lateral cinza e linha temporal discreta. */
+.resume[data-template='preto-cinza']{--accent:#344b63;--ink:#35404a;background:#fff!important}
+.resume[data-template='preto-cinza']::before,.resume[data-template='preto-cinza']::after{display:none!important}
+.resume[data-template='preto-cinza'] .resume-head{display:grid!important;grid-template-columns:minmax(0,1fr) 105px!important;background:#263b50!important;border:0!important;border-bottom:5px solid #aab9c7!important}
+.resume[data-template='preto-cinza'] .resume-body{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,68%)!important;gap:0!important;padding:0 28px 28px!important}
+.resume[data-template='preto-cinza'] .resume-col:first-child{display:block!important;background:#f1f4f6!important;padding:20px 16px!important}
+.resume[data-template='preto-cinza'] .resume-col:last-child{display:block!important;padding:20px 8px 10px 24px!important;position:relative!important}
+.resume[data-template='preto-cinza'] .resume-col:last-child::before{content:'';position:absolute;left:9px;top:22px;bottom:20px;width:2px;background:#d0d9e1}
+.resume[data-template='preto-cinza'] .resume-col:last-child .mod-block{position:relative!important}
+.resume[data-template='preto-cinza'] .resume-col:last-child .mod-block::before{content:'';position:absolute;left:-21px;top:2px;width:8px;height:8px;border-radius:50%;background:#344b63;border:2px solid #fff;box-shadow:0 0 0 1px #344b63}
+.resume[data-template='preto-cinza'] .mod-block h3{color:#344b63!important}
+.resume[data-template='preto-cinza'] .contact-bullet{background:#e3e9ee!important;color:#344b63!important}
+
+/* Impacto Profissional: faixa escura, acento âmbar e seções discretas. */
+.resume[data-template='preto-laranja']{--accent:#a95819;--ink:#303a44;background:#fff!important}
+.resume[data-template='preto-laranja']::before,.resume[data-template='preto-laranja']::after{display:none!important}
+.resume[data-template='preto-laranja'] .resume-head{display:grid!important;grid-template-columns:minmax(0,1fr) 105px!important;background:#26313d!important;border:0!important;border-left:8px solid #df8b42!important}
+.resume[data-template='preto-laranja'] .resume-body{display:block!important;padding:18px 36px 30px 42px!important}
+.resume[data-template='preto-laranja'] .resume-col{display:contents!important}
+.resume[data-template='preto-laranja'] .mod-block{display:block!important;background:#f7f8f9!important;border:0!important;border-left:3px solid #df8b42!important;border-radius:0 7px 7px 0!important;padding:12px 15px!important;margin:0 0 12px!important}
+.resume[data-template='preto-laranja'] .mod-block h3{color:#a95819!important}
+.resume[data-template='preto-laranja'] .resume-identity h2{color:#fff!important;font-size:31px!important}
+.resume[data-template='preto-laranja'] .resume-topline{color:#f2c49e!important}
+.resume[data-template='preto-laranja'] .role-pill{background:#e58a3c!important;color:#1f2b36!important}
+.resume[data-template='preto-laranja'] .contact-item strong{color:#a95819!important}
+.resume[data-template='preto-laranja'] .contact-bullet{background:#f7e6d8!important;color:#a95819!important}
+
+@media(max-width:700px){
+ .resume-wrap{padding:6px!important;overflow-x:auto!important}
+ .resume{min-height:0!important}
+ .resume .resume-head{padding:18px 16px!important;grid-template-columns:minmax(0,1fr) 76px!important;gap:10px!important}
+ .resume .resume-identity h2{font-size:21px!important}
+ .resume .resume-photo,.resume .photo-placeholder{width:68px!important;height:68px!important}
+ .resume[data-template='verde'] .resume-head{display:flex!important}
+ .resume[data-template='azul'] .resume-body,.resume[data-template='verde'] .resume-body,.resume[data-template='cinza-laranja'] .resume-body,.resume[data-template='preto-cinza'] .resume-body{grid-template-columns:1fr!important;padding:0 12px 16px!important}
+ .resume[data-template='azul'] .resume-col:first-child,.resume[data-template='verde'] .resume-col:first-child,.resume[data-template='cinza-laranja'] .resume-col:first-child,.resume[data-template='preto-cinza'] .resume-col:first-child{padding:14px!important}
+ .resume[data-template='azul'] .resume-col:last-child,.resume[data-template='verde'] .resume-col:last-child,.resume[data-template='cinza-laranja'] .resume-col:last-child,.resume[data-template='preto-cinza'] .resume-col:last-child{padding:14px!important}
+ .resume[data-template='preto-cinza'] .resume-col:last-child::before,.resume[data-template='preto-cinza'] .resume-col:last-child .mod-block::before{display:none!important}
+ .resume[data-template='preto-branco'] .resume-head{padding:22px 18px 14px!important}
+ .resume[data-template='preto-branco'] .resume-body{padding:10px 18px 20px!important}
+ .resume[data-template='preto-laranja'] .resume-body{padding:12px 14px 20px 20px!important}
+}
+@page{size:A4;margin:0}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+ .resume-wrap{margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+ .resume{width:210mm!important;max-width:none!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;overflow:visible!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .resume .resume-head{min-height:39mm!important;padding:8mm 9mm!important}
+ .resume .resume-identity h2{font-size:25px!important}
+ .resume .resume-photo,.resume .photo-placeholder{width:27mm!important;height:27mm!important}
+ .resume .resume-body{padding-bottom:8mm!important}
+ .resume .mod-block{margin-bottom:4mm!important;padding-bottom:3mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .resume .mod-block h3{font-size:8.5px!important}
+ .resume .mod-block p,.resume .contact-item p{font-size:10px!important;line-height:1.4!important}
+ .resume .contact-item strong{font-size:8px!important}
+ .resume[data-template='azul'] .resume-body,.resume[data-template='cinza-laranja'] .resume-body,.resume[data-template='preto-cinza'] .resume-body,.resume[data-template='verde'] .resume-body{display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,66%)!important;padding:0 8mm 8mm!important}
+ .resume[data-template='azul'] .resume-col:first-child,.resume[data-template='verde'] .resume-col:first-child,.resume[data-template='cinza-laranja'] .resume-col:first-child,.resume[data-template='preto-cinza'] .resume-col:first-child{padding:5mm 4mm!important}
+ .resume[data-template='azul'] .resume-col:last-child,.resume[data-template='verde'] .resume-col:last-child,.resume[data-template='cinza-laranja'] .resume-col:last-child,.resume[data-template='preto-cinza'] .resume-col:last-child{padding:5mm 2mm 3mm 5mm!important}
+ .resume[data-template='preto-branco'] .resume-body,.resume[data-template='preto-laranja'] .resume-body{display:block!important;padding:3mm 9mm 8mm!important}
+ .resume[data-template='preto-branco'] .resume-col,.resume[data-template='preto-laranja'] .resume-col{display:contents!important}
+ .resume .disc-result-box{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Acesso exclusivo para alunos da Microlins. Entre com seu cadastro autorizado para criar e salvar seu currículo.</p><div class="auth-lock">🔒 Acesso liberado somente para e-mails de alunos autorizados pela escola.</div><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>
@@ -460,5 +629,5 @@ button.light{background:#eaf1f8;color:#124a79}
 </div><div id="adminViewer" hidden><div class="viewer-bar"><h2 id="adminViewerTitle">Currículo</h2><div class="actions"><button id="adminPrint" type="button" class="yellow">Salvar em PDF</button><button id="adminClose" type="button" class="light">Fechar</button></div></div><div class="resume-wrap"><div id="adminMount"></div></div></div>
 </section>
 <p class="privacy">Ferramenta educativa • Microlins Cacoal. O currículo é acessível pela conta utilizada para salvá-lo.</p></div></div></div>
-<template id="resumeTemplate"><article class="resume resume-blue-template"><header class="resume-head"><div class="resume-identity"><h2 data-r="nome">SEU NOME</h2><p class="resume-topline" data-r="subtitulo">CIDADE • IDADE • SITUAÇÃO</p><div class="role-pill" data-r="vaga">CARGO OU VAGA DESEJADA</div></div><div class="photo-slot"><img class="resume-photo" alt="Foto do candidato"><div class="resume-photo photo-placeholder">FOTO</div></div></header><div class="resume-body"><div class="resume-col"><section class="mod-block"><h3>OBJETIVO</h3><p data-r="objetivo"></p></section><section class="mod-block"><h3>INFORMAÇÕES DE CONTATO</h3><div class="contact-list"><div class="contact-item" data-section="endereco"><span class="contact-bullet">•</span><div><strong>Endereço</strong><p data-r="endereco"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>Localidade</strong><p data-r="cidade"></p></div></div><div class="contact-item" data-section="estado"><span class="contact-bullet">•</span><div><strong>Estado</strong><p data-r="estado"></p></div></div><div class="contact-item" data-section="cep"><span class="contact-bullet">•</span><div><strong>CEP</strong><p data-r="cep"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>Telefone</strong><p data-r="telefone"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>E-mail</strong><p data-r="email"></p></div></div><div class="contact-item" data-section="idade"><span class="contact-bullet">•</span><div><strong>Idade</strong><p data-r="idade"></p></div></div><div class="contact-item" data-section="nascimento"><span class="contact-bullet">•</span><div><strong>Nascimento</strong><p data-r="nascimento"></p></div></div><div class="contact-item" data-section="nacionalidade"><span class="contact-bullet">•</span><div><strong>Nacionalidade</strong><p data-r="nacionalidade"></p></div></div><div class="contact-item" data-section="estadoCivil"><span class="contact-bullet">•</span><div><strong>Estado civil</strong><p data-r="estadoCivil"></p></div></div><div class="contact-item" data-section="cnh"><span class="contact-bullet">•</span><div><strong>CNH</strong><p data-r="cnh"></p></div></div></div></section><section class="mod-block"><h3>FORMAÇÃO ACADÊMICA</h3><p data-r="formacao"></p></section><section class="mod-block" data-section="perfil"><h3>PERFIL</h3><p data-r="perfil"></p></section></div><div class="resume-col"><section class="mod-block" data-section="cursos"><h3>HABILIDADES E COMPETÊNCIAS</h3><p data-r="cursos" class="line-list"></p></section><section class="mod-block" data-section="experiencia"><h3>EXPERIÊNCIA</h3><p data-r="experiencia"></p></section><section class="mod-block" data-section="habilidades"><h3>QUALIDADES</h3><p data-r="habilidades" class="line-list"></p></section><section class="mod-block" data-section="extras"><h3>ATIVIDADES COMPLEMENTARES</h3><p data-r="extras"></p></section></div></div></article></template>
+<template id="resumeTemplate"><article class="resume resume-blue-template"><header class="resume-head"><div class="resume-identity"><h2 data-r="nome">SEU NOME</h2><p class="resume-topline" data-r="subtitulo">CIDADE • IDADE • SITUAÇÃO</p><div class="role-pill" data-r="vaga">CARGO OU VAGA DESEJADA</div></div><div class="photo-slot"><img class="resume-photo" alt="Foto do candidato"><div class="resume-photo photo-placeholder">FOTO</div></div></header><div class="resume-body"><div class="resume-col"><section class="mod-block"><h3>INFORMAÇÕES DE CONTATO</h3><div class="contact-list"><div class="contact-item" data-section="endereco"><span class="contact-bullet">•</span><div><strong>Endereço</strong><p data-r="endereco"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>Localidade</strong><p data-r="cidade"></p></div></div><div class="contact-item" data-section="estado"><span class="contact-bullet">•</span><div><strong>Estado</strong><p data-r="estado"></p></div></div><div class="contact-item" data-section="cep"><span class="contact-bullet">•</span><div><strong>CEP</strong><p data-r="cep"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>Telefone</strong><p data-r="telefone"></p></div></div><div class="contact-item"><span class="contact-bullet">•</span><div><strong>E-mail</strong><p data-r="email"></p></div></div><div class="contact-item" data-section="idade"><span class="contact-bullet">•</span><div><strong>Idade</strong><p data-r="idade"></p></div></div><div class="contact-item" data-section="nascimento"><span class="contact-bullet">•</span><div><strong>Nascimento</strong><p data-r="nascimento"></p></div></div><div class="contact-item" data-section="nacionalidade"><span class="contact-bullet">•</span><div><strong>Nacionalidade</strong><p data-r="nacionalidade"></p></div></div><div class="contact-item" data-section="estadoCivil"><span class="contact-bullet">•</span><div><strong>Estado civil</strong><p data-r="estadoCivil"></p></div></div><div class="contact-item" data-section="cnh"><span class="contact-bullet">•</span><div><strong>CNH</strong><p data-r="cnh"></p></div></div></div></section><section class="mod-block"><h3>FORMAÇÃO ACADÊMICA</h3><p data-r="formacao"></p></section></div><div class="resume-col"><section class="mod-block"><h3>OBJETIVO</h3><p data-r="objetivo"></p></section><section class="mod-block" data-section="perfil"><h3>PERFIL</h3><p data-r="perfil"></p></section><section class="mod-block" data-section="cursos"><h3>HABILIDADES E COMPETÊNCIAS</h3><p data-r="cursos" class="line-list"></p></section><section class="mod-block" data-section="experiencia"><h3>EXPERIÊNCIA</h3><p data-r="experiencia"></p></section><section class="mod-block" data-section="habilidades"><h3>QUALIDADES</h3><p data-r="habilidades" class="line-list"></p></section><section class="mod-block" data-section="extras"><h3>ATIVIDADES COMPLEMENTARES</h3><p data-r="extras"></p></section></div></div></article></template>
 <script type="module" src="./app.js"></script></body></html>
