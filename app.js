@@ -63,7 +63,10 @@ function renderResume(container,raw){
   // Prévia protegida por padrão; somente autorização confirmada remove a marca.
   root.classList.toggle('protected-resume',container.id!=='adminMount'||!isAdmin);
   const mark=document.createElement('div');mark.className='preview-watermark';mark.setAttribute('aria-hidden','true');
-  for(let i=0;i<30;i++){const span=document.createElement('span');span.textContent='MICROLINS • NÃO LIBERADO';mark.append(span);}root.append(mark);
+  const watermarkOwner=displayName(user);
+  const watermarkText=`MICROLINS • PRÉVIA • ${watermarkOwner} • DOWNLOAD NÃO LIBERADO`;
+  mark.setAttribute('aria-label','Prévia protegida do currículo');
+  for(let i=0;i<30;i++){const span=document.createElement('span');span.textContent=watermarkText;mark.append(span);}root.append(mark);
   const field=k=>String(d[k]??'').trim();
   const set=(key,text)=>{
     const node=root.querySelector(`[data-r="${key}"]`);
@@ -173,26 +176,14 @@ function navigate(page){
 async function authScreen(){
  const logged=!!user;
  if(!logged){accessCheckSequence++;$('authScreen').hidden=false;$('workspace').hidden=true;isAdmin=false;adminRows=[];adminViewing=null;$('navAdmin').hidden=true;$('pageAdmin').hidden=true;$('authPassword').value='';accountDisc=null;discResult=null;resetEditor();updateDiscPage();rows=[];viewingId=null;$('savedViewer').hidden=true;return;}
+ // Cadastro e acesso são abertos a qualquer pessoa com e-mail e senha.
+ // A autorização de download continua protegida pelo fluxo de código/Pix em gateExport().
  const seq=++accessCheckSequence, current=user;
- $('authScreen').hidden=true;$('workspace').hidden=true;msg('authmessage','Verificando acesso de aluno...');
- let allowed=false;
- try{
-  const admin=await client.rpc('is_curriculos_admin');
-  if(admin.data===true)allowed=true;
-  if(!allowed){
-   const {data,error}=await client.from('alunos_autorizados').select('email').eq('email',String(current.email||'').toLowerCase()).eq('ativo',true).maybeSingle();
-   if(error)throw error;
-   allowed=!!data;
-  }
- }catch(error){
-  if(seq!==accessCheckSequence)return;
-  await client.auth.signOut();user=null;$('authScreen').hidden=false;$('workspace').hidden=true;
-  msg('authmessage','Não foi possível validar sua matrícula. A escola precisa instalar a atualização de acesso de alunos no Supabase.');
-  return;
- }
+ $('authScreen').hidden=true;$('workspace').hidden=false;
+ checkAdmin();
  if(seq!==accessCheckSequence||user?.id!==current.id)return;
- if(!allowed){await client.auth.signOut();user=null;$('authScreen').hidden=false;$('workspace').hidden=true;msg('authmessage','Acesso exclusivo para alunos autorizados da Microlins. Solicite à secretaria a liberação do seu e-mail.');return;}
- $('authScreen').hidden=true;$('workspace').hidden=false;checkAdmin();msg('authstatus',`Acesso de aluno confirmado: ${current.email}`);updateUsername();syncAccountDisc();buildGallery();
+ msg('authstatus',`Conta ativa: ${current.email}. Download liberado por código ou pagamento.`);
+ updateUsername();syncAccountDisc();buildGallery();
  navigate('criar');
 }
 function selectedCard(row){const card=document.createElement('div');card.className='saved-card';const title=document.createElement('h3');title.textContent=row.nome||'Currículo';const date=document.createElement('small');date.textContent=`Salvo em ${new Date(row.updated_at||Date.now()).toLocaleDateString('pt-BR')}`;const btn=document.createElement('div');btn.className='actions';const open=document.createElement('button');open.textContent='Visualizar';open.onclick=()=>showSaved(row.id);const edit=document.createElement('button');edit.className='light';edit.textContent='Editar';edit.onclick=()=>editSaved(row.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>deleteSaved(row.id);btn.append(open,edit,del);card.append(title,date,btn);return card;}

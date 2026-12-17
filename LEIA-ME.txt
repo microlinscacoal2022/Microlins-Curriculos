@@ -1,5 +1,13 @@
-ATUALIZAÇÃO — NOME DO MODELO
+ATUALIZAÇÃO DO GERADOR DE CURRÍCULOS MICROLINS
 
-Esta atualização altera somente o nome exibido do currículo Impacto Profissional para Modelo 1. O layout, cores, foto, campos, dados salvos e funcionamento do sistema permanecem iguais.
+1. Substitua app.js e index.html no repositório GitHub.
+2. Não apague nem substitua config.js, logo-microlins.png, teste-disc.html ou os demais arquivos já existentes.
+3. Faça Commit changes e aguarde a publicação no Render.
 
-No GitHub, substitua os arquivos app.js e index.html pelos arquivos desta pasta e faça Commit changes. Não substitua config.js nem os arquivos/pastas do Supabase. O Render fará o deploy automático.
+O que mudou:
+- Qualquer pessoa pode criar conta e entrar.
+- Criar, preencher e salvar currículos continua disponível após o login.
+- O download em PDF continua bloqueado até a liberação por código ou pagamento confirmado.
+- As prévias dos currículos exibem marca d'água personalizada com o nome da conta.
+
+Observação: a marca d'água dificulta o uso de capturas de tela como cópia limpa, mas nenhum site consegue impedir totalmente capturas feitas pelo sistema operacional ou por outro dispositivo. A liberação de PDF deve continuar validada no Supabase/Edge Functions, não apenas no JavaScript do navegador.
