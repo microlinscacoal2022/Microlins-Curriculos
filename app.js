@@ -50,8 +50,9 @@ function cleanData(raw={}) {
   // Currículos antigos com modelos removidos passam a usar Impacto Profissional.
   // Os dados pessoais, foto, experiências e resultado DISC são preservados.
   const data={...raw};
-  const availableTemplates=['preto-laranja','verde','preto-branco'];
-  if(!availableTemplates.includes(data.modelo)) data.modelo='preto-laranja';
+  // A partir desta versão, todos os currículos usam exclusivamente Impacto Profissional.
+  // Mantém os dados originais e normaliza apenas o identificador visual do modelo.
+  data.modelo='preto-laranja';
   return data;
 }
 function renderResume(container,raw){
@@ -149,7 +150,7 @@ function renderResume(container,raw){
   }
 }
 function resetEditor(){editingId=null;photoData='';selectedTemplate='preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: Impacto Profissional.';$('form').reset();$('foto').value='';$('removePhoto').hidden=true;$('photoStatus').textContent='Nenhuma foto selecionada';$('editBanner').hidden=true;renderResume($('previewMount'),values());msg('editorMessage','');}
-function populate(data){const d=cleanData(data);selectedTemplate=templateNames.some(t=>t[0]===d.modelo)?d.modelo:'preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+(chosen?.[1]||'Impacto Profissional')+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());}
+function populate(data){const d=cleanData(data);selectedTemplate='preto-laranja';discResult=accountDisc;updateDiscStatus();buildGallery();const chosen=templateNames.find(t=>t[0]===selectedTemplate);if($('modelSelectionStatus'))$('modelSelectionStatus').textContent='Modelo selecionado: '+'Impacto Profissional'+'.';for(const k of keys)$(k).value=d[k]??'';photoData=d.foto||'';$('photoStatus').textContent=photoData?'Foto do currículo carregada':'Nenhuma foto selecionada';$('removePhoto').hidden=!photoData;renderResume($('previewMount'),values());}
 function hasDisc(){return isValidDisc(accountDisc);}
 function requireDisc(messageId='editorMessage'){
  if(hasDisc())return true;
@@ -324,7 +325,7 @@ function printResume(id){
 window.addEventListener('afterprint',()=>{exportAllowed=false;document.body.classList.remove('print-authorized');$('previewMount').hidden=false;$('savedMount').hidden=false;$('selectedMount').hidden=false;$('adminMount').hidden=false;document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));});
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
 
-const templateNames=[['preto-laranja','Impacto Profissional','Cabeçalho marcante, detalhes quentes e seções bem definidas'],['verde','Essencial Minimalista','Foto circular, espaço em branco e visual contemporâneo'],['preto-branco','Clássico ATS','Uma coluna, leitura direta e estrutura tradicional']];
+const templateNames=[['preto-laranja','Impacto Profissional','Modelo oficial da Microlins: cabeçalho marcante, detalhes quentes e seções bem definidas']];
 function buildGallery(){const gallery=$('modelGallery');if(!gallery)return;gallery.replaceChildren();for(const [id,title,desc] of templateNames){const card=document.createElement('button');card.type='button';card.className='model-choice'+(selectedTemplate===id?' is-selected':'');card.setAttribute('aria-pressed',String(selectedTemplate===id));card.innerHTML=`<div class="thumb" data-template="${id}"><aside><span class="thumb-name">SEU NOME</span><span class="thumb-mini">Primeiro emprego</span><span class="thumb-role">CARGO OU VAGA</span><span class="mock-photo"></span></aside><main><div class="stack"><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div><div class="mini-block"><i></i><i></i><i></i></div></div></main></div><strong>${title}</strong><small>${desc}</small>`;card.onclick=()=>{selectedTemplate=id;buildGallery();const status=$('modelSelectionStatus');if(status)status.textContent='Modelo selecionado: '+title+'.';renderResume($('previewMount'),values());};gallery.append(card);}}
 function renderChosen(){const chosen=templateNames.find(t=>t[0]===selectedTemplate);$('chosenModelName').textContent=chosen?.[1]||'Modelo';renderResume($('selectedMount'),values());}
 $('goModels').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha seu nome antes de continuar.');renderChosen();navigate('visualizar');};

@@ -1,0 +1,18 @@
+MICROLINS CONECTA — SOMENTE IMPACTO PROFISSIONAL
+
+Conteúdo do pacote:
+- index.html
+- app.js
+
+O que esta atualização faz:
+- Mantém somente o modelo Impacto Profissional na galeria.
+- Faz todos os currículos existentes serem exibidos com Impacto Profissional.
+- Preserva os dados dos currículos, fotos, experiências, informações pessoais e resultado DISC.
+- Não apaga registros de alunos nem currículos salvos no Supabase.
+
+Instalação:
+1. Extraia o ZIP.
+2. No GitHub, abra o repositório Microlins-Curriculos.
+3. Substitua index.html e app.js pelos arquivos deste pacote.
+4. Faça Commit changes diretamente na branch main.
+5. Aguarde o Render concluir o deploy e atualize o site com Ctrl+F5.
