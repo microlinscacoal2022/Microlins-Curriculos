@@ -1,20 +1,11 @@
-ATUALIZAÇÃO — REMOÇÃO DO PIX E CÓDIGO DE PDF DE USO ÚNICO
+CORREÇÃO DO ERRO app.js:250
 
-1) No Supabase > SQL Editor, execute ATUALIZAR_SUPABASE.sql.
-2) No GitHub, substitua index.html e app.js pelos arquivos deste pacote.
-3) Mantenha config.js, logo-microlins.png e os demais arquivos existentes.
-4) Faça Commit changes e aguarde o Render publicar.
+1. No GitHub, abra a pasta principal do site (a mesma onde está index.html).
+2. Substitua app.js pelo app.js deste pacote.
+3. Substitua index.html pelo index.html deste pacote. Ele carrega app.js com uma versão nova para evitar cache antigo.
+4. Faça Commit changes e aguarde o deploy do Render.
+5. Abra o site e pressione Ctrl+F5.
 
-O painel administrativo passa a mostrar somente geração e histórico de códigos.
-As telas de aluno deixam de exibir Pix/Asaas. Cada código resgatado gera um crédito
-para um currículo; o crédito é consumido atomicamente quando o aluno inicia a
-exportação/abre a impressão em PDF. Depois disso, outro código será necessário.
+Não execute SQL. Não altere config.js nem a configuração do Supabase.
 
-IMPORTANTE SOBRE O NAVEGADOR: o site consegue consumir a autorização quando abre
-a janela de impressão. O navegador não informa ao site se a pessoa realmente salvou
-o arquivo PDF ou se cancelou a janela. Portanto, cancelar a impressão depois de
-clicar em Baixar PDF também consome a autorização. Uma exportação iniciada equivale
-a um uso. Administradores continuam podendo imprimir sem código.
-
-Os códigos antigos já marcados como usados permanecem usados. As antigas liberações
-permanentes não são consideradas pelo novo fluxo de exportação dos alunos.
+O app.js deste pacote passou em node --check sem erros de sintaxe.
