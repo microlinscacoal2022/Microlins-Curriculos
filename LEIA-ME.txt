@@ -1,24 +1,25 @@
-CORREÇÃO DO FLUXO DE CÓDIGO E DOWNLOAD PDF
+MICROLINS CACOAL — NOVO VISUAL DO CONSTRUTOR DE CURRÍCULOS
+
+Arquivos incluídos:
+- index.html
+- app.js
 
 O que muda:
-- Ao clicar em “Baixar PDF” na conta de aluno, o site abre diretamente a tela para digitar o código.
-- Não chama mais a função tem_credito_pdf_unico antes de mostrar o formulário, evitando a mensagem de função ausente nessa etapa.
-- Ao validar o código, o sistema resgata o código e consome o crédito no banco antes de abrir a impressão. Cada código libera uma única exportação.
-- O administrador continua com download direto.
-- A marca d'água volta a aparecer na prévia depois de fechar a impressão.
+- Interface inspirada no layout de referência Careerfy, adaptada para a identidade azul da Microlins.
+- Menu superior com Criar currículo, Meus currículos e Administração.
+- Preenchimento dividido em 7 etapas: objetivo, dados pessoais, experiência, formação, habilidades, informações adicionais e modelo.
+- Pré-visualização do currículo ao vivo na lateral direita.
+- Layout responsivo para celular e computador.
 
-INSTALAÇÃO OBRIGATÓRIA
-1. No Supabase, abra SQL Editor, cole e execute ATUALIZAR_SUPABASE.sql.
-2. No GitHub, substitua somente app.js pelo app.js deste pacote.
-3. Faça Commit changes e aguarde o Render publicar.
-4. No navegador, pressione Ctrl+F5.
+Instalação:
+1. Faça backup dos arquivos atuais index.html e app.js no GitHub.
+2. No repositório Microlins-Curriculos, substitua somente index.html e app.js pelos arquivos deste pacote.
+3. NÃO substitua config.js, teste-disc.html, logo-microlins.png nem qualquer configuração do Supabase.
+4. Faça Commit changes na branch usada pelo Render e aguarde o deploy terminar.
+5. Abra o site e atualize com Ctrl+F5.
 
-IMPORTANTE:
-O SQL cria as funções resgatar_codigo_pdf_unico e consumir_credito_pdf_unico e a tabela de créditos. Ele pressupõe que a tabela curriculos e curriculos_codigos já existem no projeto, como no sistema atual.
+Compatibilidade pretendida:
+- Mantém os IDs dos campos, os dados do currículo, o salvamento no Supabase, login, administração e fluxo atual de PDF/códigos.
+- Não exige novo SQL.
 
-
-SE A TELA AINDA INFORMAR QUE A FUNCAO NAO EXISTE:
-- Confirme que executou o SQL no MESMO projeto Supabase usado pelo site (URL e anon key do config.js).
-- Execute o arquivo SQL completo, sem selecionar apenas parte dele.
-- O final do SQL envia NOTIFY pgrst para atualizar o cache de funções.
-- Aguarde alguns segundos e atualize o site com Ctrl+F5.
+Antes de liberar para todos os alunos, teste com uma conta de aluno e uma conta administradora: login, DISC, salvar, editar, visualizar, código de PDF e impressão.

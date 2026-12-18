@@ -553,3 +553,113 @@ client.auth.onAuthStateChange((event,session)=>{
  }else if(event==='SIGNED_OUT'){void authScreen();}
 });
 const {data:{user:verifiedUser}}=await client.auth.getUser();user=verifiedUser||null;await authScreen();if(user&&!$('workspace').hidden){buildGallery();restoreDraft();draftReady=true;await refresh();}else{draftReady=false;resetEditor();}
+
+/* ===== Microlins Careerfy-style multi-step builder ===== */
+function initMicrolinsWizard(){
+ const page=document.getElementById('pageCriar');
+ if(!page||page.dataset.wizardReady==='1')return;
+ const form=document.getElementById('form');
+ const picker=document.getElementById('modelPicker');
+ const disc=document.getElementById('discSection');
+ const columns=page.querySelector('.columns');
+ if(!form||!picker||!disc||!columns)return;
+ page.dataset.wizardReady='1';
+ const editorPanel=columns.querySelector(':scope > .panel');
+ const preview=document.getElementById('previewMount');
+ const title=page.querySelector('.section-title');
+ const editBanner=document.getElementById('editBanner');
+ const actionBar=editorPanel.querySelector(':scope > .actions');
+ const notice=editorPanel.querySelector(':scope > .notice');
+ const message=document.getElementById('editorMessage');
+ const stageDefs=[
+  {name:'Objetivo profissional',short:'Objetivo',meta:'Etapa 1 de 7',desc:'Conte qual oportunidade você procura e o que deseja alcançar.',ids:['vaga','objetivo']},
+  {name:'Informações básicas',short:'Dados pessoais',meta:'Etapa 2 de 7',desc:'Informe seus dados de contato e as informações essenciais para o currículo.',ids:['nome','endereco','cidade','estado','cep','telefone','email','idade','nascimento','nacionalidade','estadoCivil','cnh','foto']},
+  {name:'Experiência',short:'Experiência',meta:'Etapa 3 de 7',desc:'Conte sobre sua trajetória profissional. Se for seu primeiro emprego, você pode informar isso.',ids:['situacao','experiencia']},
+  {name:'Formação',short:'Educação',meta:'Etapa 4 de 7',desc:'Adicione sua escolaridade e os dados da instituição de ensino.',ids:['formacao','periodo','instituicao']},
+  {name:'Habilidades',short:'Competências',meta:'Etapa 5 de 7',desc:'Destaque cursos, conhecimentos, idiomas e qualidades importantes.',ids:['idiomas','cursos','habilidades']},
+  {name:'Informações adicionais',short:'Adicionais',meta:'Etapa 6 de 7',desc:'Inclua um resumo sobre você, projetos, voluntariado e outras atividades relevantes.',ids:['perfil','extras']},
+  {name:'Escolha um modelo',short:'Modelo',meta:'Etapa 7 de 7',desc:'Selecione o visual que melhor representa seu perfil profissional.',ids:[]}
+ ];
+ const fields=new Map();
+ form.querySelectorAll(':scope > .field').forEach(el=>{const control=el.querySelector('input[id],select[id],textarea[id]');if(control)fields.set(control.id,el);});
+ const shell=document.createElement('div');shell.className='cf-builder';
+ const rail=document.createElement('aside');rail.className='cf-step-rail';
+ rail.innerHTML='<div class="cf-rail-heading">Criar currículo</div><div class="cf-step-list" role="navigation" aria-label="Etapas do currículo"></div>';
+ const list=rail.querySelector('.cf-step-list');
+ const main=document.createElement('section');main.className='cf-main-panel';
+ const heading=document.createElement('div');heading.className='cf-main-heading';
+ heading.innerHTML='<div class="cf-kicker">Construtor de currículo</div><h2>Vamos montar seu currículo</h2><p>Preencha cada etapa. Seus dados aparecem na prévia ao lado.</p>';
+ main.append(heading);
+ const discDetails=document.createElement('details');discDetails.className='cf-disc-details';
+ const discSummary=document.createElement('summary');discSummary.textContent='Teste de perfil DISC obrigatório — abra para concluir ou consultar seu resultado';
+ discDetails.append(discSummary,disc);main.append(discDetails);
+ if(editBanner){editBanner.classList.add('cf-edit-banner');main.append(editBanner);}
+ const stagePanels=[];
+ const stage7=picker;picker.classList.add('cf-stage-panel');
+ const formStages=[];
+ stageDefs.slice(0,6).forEach((def,index)=>{
+  const panel=document.createElement('section');panel.className='cf-stage-panel';panel.dataset.stage=String(index);
+  const intro=document.createElement('p');intro.className='cf-stage-intro';intro.textContent=def.desc;
+  const group=document.createElement('div');group.className='cf-stage-fields';
+  def.ids.forEach(id=>{const field=fields.get(id);if(field){group.append(field);fields.delete(id);}});
+  panel.append(intro,group);formStages.push(panel);stagePanels.push(panel);
+ });
+ // Keep all controls inside the original form so existing save/edit logic is unchanged.
+ form.classList.remove('fields');form.replaceChildren(...formStages);
+ stageDefs[6].ids=[];stage7.dataset.stage='6';stage7.classList.add('cf-stage-panel');
+ const stage7Intro=document.createElement('p');stage7Intro.className='cf-stage-intro';stage7Intro.textContent=stageDefs[6].desc;
+ stage7.prepend(stage7Intro);stagePanels.push(stage7);
+ main.append(form,stage7);
+ // Existing action buttons retain their original IDs and behavior.
+ const controls=document.createElement('div');controls.className='cf-stage-controls';
+ const left=document.createElement('div');left.className='cf-control-left';
+ const right=document.createElement('div');right.className='cf-control-right';
+ const prev=document.createElement('button');prev.type='button';prev.className='cf-prev';prev.textContent='← Voltar';
+ const next=document.createElement('button');next.type='button';next.className='cf-next';next.textContent='Continuar →';
+ left.append(prev);right.append(next);controls.append(left,right);
+ main.append(controls);
+ if(actionBar){actionBar.classList.add('cf-action-bar');main.append(actionBar);}
+ if(message)main.append(message);
+ if(notice)main.append(notice);
+ const previewPanel=document.createElement('aside');previewPanel.className='cf-preview-panel';
+ const previewHeading=document.createElement('div');previewHeading.className='cf-preview-heading';
+ previewHeading.innerHTML='<strong>Pré-visualização</strong><span>Atualizada em tempo real</span>';
+ const canvas=document.createElement('div');canvas.className='cf-preview-canvas';
+ if(preview){preview.hidden=false;preview.removeAttribute('aria-hidden');preview.style.display='block';canvas.append(preview);}
+ const note=document.createElement('div');note.className='cf-preview-note';note.textContent='A aparência final pode variar conforme o conteúdo preenchido.';
+ previewPanel.append(previewHeading,canvas,note);
+ columns.remove();if(title)title.remove();
+ shell.append(rail,main,previewPanel);page.append(shell);
+ let current=0;const completed=new Set();
+ const links=[];
+ stageDefs.forEach((def,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='cf-step-link';
+  b.innerHTML=`<span class="cf-step-number">${index+1}</span><span class="cf-step-copy"><span class="cf-step-name">${def.short}</span><span class="cf-step-meta">${def.meta}</span></span><span class="cf-step-check" aria-hidden="true"></span>`;
+  b.addEventListener('click',()=>showStage(index));list.append(b);links.push(b);
+ });
+ function showStage(index){
+  current=Math.max(0,Math.min(6,index));
+  stagePanels.forEach((p,i)=>p.classList.toggle('is-active',i===current));
+  links.forEach((b,i)=>{b.classList.toggle('is-active',i===current);b.classList.toggle('is-done',completed.has(i));b.querySelector('.cf-step-check').textContent=completed.has(i)?'✓':'';b.setAttribute('aria-current',i===current?'step':'false');});
+  heading.querySelector('h2').textContent=stageDefs[current].name;
+  heading.querySelector('p').textContent=stageDefs[current].desc;
+  prev.hidden=current===0;next.hidden=current===6;
+  const finish=document.getElementById('goModels');if(finish){finish.textContent='Visualizar currículo →';finish.classList.add('cf-finish');}
+  // Only show the final preview action at the template stage.
+  if(finish)finish.hidden=current!==6;
+  const save=document.getElementById('saveCloud');if(save)save.hidden=current===6;
+  const fresh=document.getElementById('newResume');if(fresh)fresh.hidden=current===6;
+  const discComplete=!!document.getElementById('discCompleted')&&!document.getElementById('discCompleted').hidden;
+  discSummary.textContent=discComplete?'✓ Teste DISC concluído — resultado associado à sua conta':'Teste de perfil DISC obrigatório — abra para concluir antes de finalizar';
+ }
+ prev.addEventListener('click',()=>showStage(current-1));
+ next.addEventListener('click',()=>{completed.add(current);showStage(current+1);});
+ // Refresh the DISC summary when the embedded assessment reports completion.
+ window.addEventListener('message',()=>setTimeout(()=>showStage(current),80));
+ document.getElementById('navCriar')?.addEventListener('click',()=>showStage(0));
+ document.getElementById('newResume')?.addEventListener('click',()=>showStage(0));
+ document.getElementById('cancelEdit')?.addEventListener('click',()=>showStage(0));
+ showStage(0);
+}
+initMicrolinsWizard();
+
