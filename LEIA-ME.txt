@@ -15,3 +15,10 @@ INSTALAÇÃO OBRIGATÓRIA
 
 IMPORTANTE:
 O SQL cria as funções resgatar_codigo_pdf_unico e consumir_credito_pdf_unico e a tabela de créditos. Ele pressupõe que a tabela curriculos e curriculos_codigos já existem no projeto, como no sistema atual.
+
+
+SE A TELA AINDA INFORMAR QUE A FUNCAO NAO EXISTE:
+- Confirme que executou o SQL no MESMO projeto Supabase usado pelo site (URL e anon key do config.js).
+- Execute o arquivo SQL completo, sem selecionar apenas parte dele.
+- O final do SQL envia NOTIFY pgrst para atualizar o cache de funções.
+- Aguarde alguns segundos e atualize o site com Ctrl+F5.

@@ -98,3 +98,7 @@ revoke all on function public.consumir_credito_pdf_unico(uuid) from public, anon
 grant execute on function public.resgatar_codigo_pdf_unico(text, uuid) to authenticated;
 grant execute on function public.tem_credito_pdf_unico(uuid) to authenticated;
 grant execute on function public.consumir_credito_pdf_unico(uuid) to authenticated;
+
+
+-- Atualiza imediatamente o cache de funções usado pela API do Supabase/PostgREST.
+NOTIFY pgrst, 'reload schema';
