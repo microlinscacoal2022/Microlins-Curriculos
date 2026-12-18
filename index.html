@@ -1488,6 +1488,23 @@ button.light{background:#eaf1f8;color:#124a79}
  .resume[data-template="modelo4-moderno-pb"] .contact-item p{font-size:9pt!important;line-height:1.35!important}
 }
 
+
+/* CORREÇÃO: campos e seções sem conteúdo não podem ocupar espaço nem exibir títulos */
+.resume [hidden],
+.resume [hidden] * {
+  display: none !important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-identity::after {
+  content: none !important;
+  display: none !important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-block[hidden],
+.resume[data-template="modelo4-moderno-pb"] .contact-item[hidden],
+.resume[data-template="modelo4-moderno-pb"] .mod-block[hidden],
+.resume[data-template="modelo4-moderno-pb"] .photo-slot[hidden] {
+  display: none !important;
+}
+
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Crie sua conta gratuitamente para montar e salvar seus currículos. O download em PDF é liberado por código ou pagamento confirmado.</p><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>

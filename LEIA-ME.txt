@@ -1,16 +1,4 @@
-ATUALIZAÇÃO MICROLINS — MODELO 4 PRETO E BRANCO
-
-Esta versão substitui o visual anterior do Modelo 4 pelo novo PDF de referência enviado:
-- fundo branco e tipografia preta/cinza;
-- nome grande no topo à esquerda;
-- foto retangular com cantos arredondados à direita;
-- seção Dados Pessoais e contatos com ícones;
-- seções em coluna única, separadas por linhas horizontais com marcadores;
-- ajustes específicos para visualização, impressão e PDF.
-
-O nome e o identificador interno do Modelo 4 foram mantidos. Currículos já salvos nesse modelo passam a usar o novo visual automaticamente, sem alterar os dados.
-
-Para publicar, substitua no GitHub os arquivos index.html e app.js pelos arquivos deste pacote e faça Commit changes. Mantenha os demais arquivos existentes do projeto (por exemplo, config.js e logo-microlins.png).
-
-
-Correção desta versão: Modelo 4 agora oculta seções e contatos sem informação, mantém os contatos no fluxo normal do cabeçalho/conteúdo e organiza as seções em coluna vertical sem sobreposição. A impressão/PDF usa dimensões A4 e permite continuação em páginas adicionais quando necessário.
+ATUALIZAÇÃO — MODELO 4
+Correção para ocultar totalmente campos de contato, seções e títulos quando não houver informação preenchida.
+Ajustado também o título fixo “Dados Pessoais”, que aparecia mesmo sem dados.
+Substitua index.html e app.js no GitHub e faça Commit changes. Mantenha config.js e os demais arquivos do projeto.

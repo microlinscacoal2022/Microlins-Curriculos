@@ -105,7 +105,7 @@ function renderResume(container,raw){
   const setSection=(key,text)=>{
     set(key,text);
     const el=root.querySelector(`[data-section="${key}"]`);
-    if(el)el.hidden=!String(text||'').trim();
+    if(el){const empty=!String(text||'').trim();el.hidden=empty;el.style.display=empty?'none':'';}
   };
   set('nome',field('nome').toLocaleUpperCase('pt-BR'));
   const role=root.querySelector('.role-pill');
@@ -121,11 +121,11 @@ function renderResume(container,raw){
   const localidade=[field('cidade'),field('estado'),field('cep')].filter(Boolean).join(' - ');
   set('localidade',localidade);
   const localNode=root.querySelector('[data-r="localidade"]');
-  if(localNode)localNode.closest('.contact-item').hidden=!localidade;
+  if(localNode){const item=localNode.closest('.contact-item');if(item){const empty=!localidade;item.hidden=empty;item.style.display=empty?'none':'';}}
   for(const key of ['endereco','telefone','email']){
     set(key,field(key));
     const node=root.querySelector(`[data-r="${key}"]`);
-    if(node)node.closest('.contact-item').hidden=!field(key);
+    if(node){const item=node.closest('.contact-item');if(item){const empty=!field(key);item.hidden=empty;item.style.display=empty?'none':'';}}
   }
   setSection('idade',field('idade')?`${field('idade')} anos`:'');
   const birth=field('nascimento')?new Date(field('nascimento')+'T00:00:00').toLocaleDateString('pt-BR'):'';
@@ -145,7 +145,7 @@ function renderResume(container,raw){
   setSection('idiomas',field('idiomas'));
   const contacts=root.querySelector('.contact-list');
   const contactSection=contacts?.closest('.mod-block');
-  if(contactSection)contactSection.hidden=!Array.from(contacts.querySelectorAll('.contact-item')).some(el=>!el.hidden);
+  if(contactSection){const empty=!Array.from(contacts.querySelectorAll('.contact-item')).some(el=>!el.hidden);contactSection.hidden=empty;contactSection.style.display=empty?'none':'';}
   const img=root.querySelector('img.resume-photo');
   const photoSlot=root.querySelector('.photo-slot');
   const photoValid=typeof d.foto==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(d.foto);
