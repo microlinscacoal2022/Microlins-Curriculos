@@ -1332,6 +1332,162 @@ button.light{background:#eaf1f8;color:#124a79}
  .resume[data-template="modelo4-moderno-pb"] .mod-block p{font-size:10.5pt!important;line-height:1.32!important}
 }
 
+
+
+/* CORREÇÃO DEFINITIVA — MODELO 4: conteúdo em fluxo, sem sobreposição e sem campos vazios */
+.resume[data-template="modelo4-moderno-pb"]{
+  display:block!important;
+  width:100%!important;
+  max-width:794px!important;
+  min-height:1123px!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+  color:#222!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+.resume[data-template="modelo4-moderno-pb"] [hidden]{display:none!important}
+.resume[data-template="modelo4-moderno-pb"] .resume-head{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 118px!important;
+  align-items:center!important;
+  gap:22px!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:30px 38px!important;
+  margin:0!important;
+  background:#ededed!important;
+  border:0!important;
+  box-sizing:border-box!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-identity{
+  position:static!important;display:block!important;min-width:0!important;
+  max-width:none!important;padding:0!important;margin:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-identity h2{
+  margin:0 0 8px!important;color:#111!important;font-family:Arial,Helvetica,sans-serif!important;
+  font-size:30px!important;font-weight:800!important;line-height:1.15!important;
+  letter-spacing:0!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-topline{
+  position:static!important;display:block!important;margin:0!important;padding:0!important;
+  color:#333!important;font-size:12px!important;line-height:1.4!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .role-pill{
+  display:inline-block!important;position:static!important;margin:9px 0 0!important;
+  padding:5px 9px!important;background:#333!important;color:#fff!important;
+  border:0!important;border-radius:2px!important;font-size:9px!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .photo-slot{
+  position:static!important;display:block!important;justify-self:end!important;
+  width:112px!important;height:112px!important;margin:0!important;transform:none!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-photo,
+.resume[data-template="modelo4-moderno-pb"] .photo-placeholder{
+  display:block!important;position:static!important;width:112px!important;height:112px!important;
+  max-width:112px!important;max-height:112px!important;margin:0!important;
+  object-fit:cover!important;object-position:center!important;border:2px solid #fff!important;
+  outline:1px solid #aaa!important;border-radius:50%!important;background:#ddd!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-body{
+  position:static!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;gap:0!important;width:100%!important;height:auto!important;
+  min-height:0!important;margin:0!important;padding:24px 40px 36px!important;
+  box-sizing:border-box!important;background:#fff!important;overflow:visible!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-block{
+  position:static!important;display:block!important;order:0!important;width:100%!important;
+  height:auto!important;margin:0 0 18px!important;padding:0 0 14px!important;
+  background:transparent!important;border:0!important;border-bottom:1px solid #999!important;
+  box-shadow:none!important;box-sizing:border-box!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-list{
+  position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px 22px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-item,
+.resume[data-template="modelo4-moderno-pb"] .contact-item > div{
+  position:static!important;display:block!important;min-width:0!important;width:auto!important;
+  height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-bullet{display:none!important}
+.resume[data-template="modelo4-moderno-pb"] .contact-item strong{
+  display:inline!important;color:#111!important;font-size:9px!important;font-weight:800!important;
+  margin:0 5px 0 0!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .contact-item p{
+  display:inline!important;position:static!important;color:#333!important;font-size:10px!important;
+  line-height:1.4!important;margin:0!important;padding:0!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block){
+  position:relative!important;display:block!important;order:1!important;flex:0 0 auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;margin:0 0 15px!important;
+  padding:0 0 13px 19px!important;background:transparent!important;
+  border:0!important;border-bottom:1px solid #bdbdbd!important;border-radius:0!important;
+  box-shadow:none!important;box-sizing:border-box!important;overflow:visible!important;
+  break-inside:avoid!important;page-break-inside:avoid!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block)::before{
+  content:""!important;position:absolute!important;left:0!important;top:1px!important;bottom:13px!important;
+  display:block!important;width:2px!important;height:auto!important;background:#222!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block)::after{
+  content:""!important;position:absolute!important;left:-3px!important;top:1px!important;
+  display:block!important;width:8px!important;height:8px!important;background:#222!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block h3{
+  display:block!important;position:static!important;margin:0 0 7px!important;padding:0!important;
+  color:#111!important;font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;
+  font-weight:800!important;line-height:1.25!important;letter-spacing:.02em!important;
+  text-align:left!important;overflow-wrap:anywhere!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .mod-block p{
+  display:block!important;position:static!important;margin:0!important;padding:0!important;
+  color:#292929!important;font-size:11.5px!important;line-height:1.45!important;
+  white-space:pre-line!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .disc-result-box{
+  position:static!important;display:block!important;order:2!important;width:100%!important;
+  margin:4px 0 0!important;padding:12px!important;box-sizing:border-box!important;
+  border:1px solid #bbb!important;border-radius:0!important;background:#f5f5f5!important;
+  color:#222!important;break-inside:avoid!important;page-break-inside:avoid!important;
+}
+.resume[data-template="modelo4-moderno-pb"] .resume-footer{display:none!important}
+@media(max-width:650px){
+ .resume[data-template="modelo4-moderno-pb"] .resume-head{grid-template-columns:minmax(0,1fr) 82px!important;gap:12px!important;padding:20px!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-identity h2{font-size:22px!important}
+ .resume[data-template="modelo4-moderno-pb"] .photo-slot,
+ .resume[data-template="modelo4-moderno-pb"] .resume-photo,
+ .resume[data-template="modelo4-moderno-pb"] .photo-placeholder{width:78px!important;height:78px!important;max-width:78px!important;max-height:78px!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-body{padding:18px 20px 26px!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-list{grid-template-columns:1fr!important}
+}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ .resume[data-template="modelo4-moderno-pb"]{
+  width:210mm!important;max-width:none!important;min-height:297mm!important;height:auto!important;
+  margin:0!important;overflow:visible!important;box-shadow:none!important;border:0!important;
+  -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+ }
+ .resume[data-template="modelo4-moderno-pb"] .resume-head{grid-template-columns:minmax(0,1fr) 34mm!important;gap:6mm!important;padding:9mm 11mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-identity h2{font-size:24pt!important}
+ .resume[data-template="modelo4-moderno-pb"] .photo-slot,
+ .resume[data-template="modelo4-moderno-pb"] .resume-photo,
+ .resume[data-template="modelo4-moderno-pb"] .photo-placeholder{width:31mm!important;height:31mm!important;max-width:31mm!important;max-height:31mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .resume-body{padding:7mm 11mm 9mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-list{gap:2.5mm 6mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .contact-block{margin-bottom:5mm!important;padding-bottom:4mm!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block:not(.contact-block){margin-bottom:4mm!important;padding-bottom:3mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block h3{font-size:10.5pt!important}
+ .resume[data-template="modelo4-moderno-pb"] .mod-block p,
+ .resume[data-template="modelo4-moderno-pb"] .contact-item p{font-size:9pt!important;line-height:1.35!important}
+}
+
 </style></head><body>
 <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-brand"><img src="./logo-microlins.png" alt="Logo Microlins"></div><h2>Acesse o Gerador de Currículos</h2><p>Crie sua conta gratuitamente para montar e salvar seus currículos. O download em PDF é liberado por código ou pagamento confirmado.</p><div class="field"><label for="authName">Nome completo (obrigatório para entrar ou criar conta)</label><input id="authName" type="text" maxlength="80" autocomplete="name" required placeholder="Informe seu nome cadastrado"></div><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></div><div class="field"><label for="authPassword">Senha (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="actions"><button id="signin" type="button">Entrar</button><button class="yellow" id="signup" type="button">Criar conta</button></div><div class="actions"><button class="light" type="button" id="forgot">Recuperar senha</button></div><p id="authmessage" class="message" role="status" aria-live="polite"></p></div></div>
 <div class="print-blocked">Impressão não liberada. Utilize a opção Baixar PDF após obter autorização.</div><div id="workspace" class="shell" hidden><aside class="side"><div class="logo"><img src="./logo-microlins.png" class="brand-image" alt="Logo Microlins"><span class="brand-label" id="sidebarUsername">Usuário</span></div><nav class="nav"><button id="navCriar" data-page="criar" class="active" type="button">✎ &nbsp; Criar currículo</button><button id="navSalvos" data-page="salvos" type="button">▤ &nbsp; Meus currículos</button><button id="navAdmin" data-page="admin" type="button" hidden>⚙ &nbsp; Administração</button></nav></aside><div class="main"><header class="top"><h1>Meu Currículo Profissional</h1></header><div class="content"><div class="account"><div><b>Seus currículos na nuvem</b><small id="authstatus">Conectando...</small><button id="editUsername" class="profile-name-btn" type="button">Alterar meu nome</button></div><button type="button" id="logout" class="light">Sair</button></div>

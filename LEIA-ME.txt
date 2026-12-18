@@ -11,3 +11,6 @@ Esta versão substitui o visual anterior do Modelo 4 pelo novo PDF de referênci
 O nome e o identificador interno do Modelo 4 foram mantidos. Currículos já salvos nesse modelo passam a usar o novo visual automaticamente, sem alterar os dados.
 
 Para publicar, substitua no GitHub os arquivos index.html e app.js pelos arquivos deste pacote e faça Commit changes. Mantenha os demais arquivos existentes do projeto (por exemplo, config.js e logo-microlins.png).
+
+
+Correção desta versão: Modelo 4 agora oculta seções e contatos sem informação, mantém os contatos no fluxo normal do cabeçalho/conteúdo e organiza as seções em coluna vertical sem sobreposição. A impressão/PDF usa dimensões A4 e permite continuação em páginas adicionais quando necessário.
