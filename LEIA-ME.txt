@@ -1,11 +1,17 @@
-CORREÇÃO DO ERRO app.js:250
+CORREÇÃO DO FLUXO DE CÓDIGO E DOWNLOAD PDF
 
-1. No GitHub, abra a pasta principal do site (a mesma onde está index.html).
-2. Substitua app.js pelo app.js deste pacote.
-3. Substitua index.html pelo index.html deste pacote. Ele carrega app.js com uma versão nova para evitar cache antigo.
-4. Faça Commit changes e aguarde o deploy do Render.
-5. Abra o site e pressione Ctrl+F5.
+O que muda:
+- Ao clicar em “Baixar PDF” na conta de aluno, o site abre diretamente a tela para digitar o código.
+- Não chama mais a função tem_credito_pdf_unico antes de mostrar o formulário, evitando a mensagem de função ausente nessa etapa.
+- Ao validar o código, o sistema resgata o código e consome o crédito no banco antes de abrir a impressão. Cada código libera uma única exportação.
+- O administrador continua com download direto.
+- A marca d'água volta a aparecer na prévia depois de fechar a impressão.
 
-Não execute SQL. Não altere config.js nem a configuração do Supabase.
+INSTALAÇÃO OBRIGATÓRIA
+1. No Supabase, abra SQL Editor, cole e execute ATUALIZAR_SUPABASE.sql.
+2. No GitHub, substitua somente app.js pelo app.js deste pacote.
+3. Faça Commit changes e aguarde o Render publicar.
+4. No navegador, pressione Ctrl+F5.
 
-O app.js deste pacote passou em node --check sem erros de sintaxe.
+IMPORTANTE:
+O SQL cria as funções resgatar_codigo_pdf_unico e consumir_credito_pdf_unico e a tabela de créditos. Ele pressupõe que a tabela curriculos e curriculos_codigos já existem no projeto, como no sistema atual.

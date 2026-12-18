@@ -376,6 +376,7 @@ window.addEventListener('afterprint',()=>{
    $('adminMount').innerHTML=savedPrintBackup;
    savedPrintBackup=null;
  }
+ if(savedPreviewWasProtected){$('savedMount').querySelector('.resume')?.classList.add('protected-resume');savedPreviewWasProtected=false;}
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-target'));
 });
 window.addEventListener('hashchange',()=>{if(user)navigate(location.hash.slice(1));});
@@ -456,34 +457,54 @@ async function gateExport(id){
  if(!user||!id)return alert('Primeiro salve e abra um currículo da sua conta.');
  const row=rows.find(r=>String(r.id)===String(id));
  if(!row)return alert('Currículo não encontrado.');
- if(isAdmin){$('savedMount').querySelector('.resume')?.classList.remove('protected-resume');printResume('savedMount');return;}
- if(String(viewingId)!==String(id))showSaved(id);
- const {data:hasCredit,error:checkError}=await client.rpc('tem_credito_pdf_unico',{p_curriculo:String(id)});
- if(checkError){alert('Não foi possível verificar a autorização: '+checkError.message+'\nExecute o arquivo SQL de atualização no Supabase.');return;}
- if(hasCredit!==true){
-  paymentResumeId=String(id);
-  $('paymentResumeName').textContent='Currículo: '+(row.nome||'Sem nome');
-  $('redemptionCode').value='';payMsg('Informe o código de uso único para liberar um PDF.');navigate('pagamento');return;
+ if(isAdmin){
+  const root=$('savedMount').querySelector('.resume');
+  root?.classList.remove('protected-resume');
+  printResume('savedMount');
+  return;
  }
- // Consumo atômico no banco imediatamente antes de abrir a impressão.
- const {data:consumed,error}=await client.rpc('consumir_credito_pdf_unico',{p_curriculo:String(id)});
- if(error){alert('Não foi possível consumir a autorização: '+error.message);return;}
- if(consumed!==true){alert('Esta autorização já foi utilizada ou expirou. Solicite um novo código.');return;}
- const root=$('savedMount').querySelector('.resume');savedPreviewWasProtected=!!root?.classList.contains('protected-resume');root?.classList.remove('protected-resume');
- printResume('savedMount');
+ // Para alunos, abrir primeiro a tela de código. Não consultar RPC antes
+ // dessa etapa: se a função de verificação não estiver no banco, o formulário
+ // ainda deve aparecer normalmente.
+ paymentResumeId=String(id);
+ $('paymentResumeName').textContent='Currículo: '+(row.nome||'Sem nome');
+ $('redemptionCode').value='';
+ payMsg('Informe o código de uso único para liberar a exportação em PDF.');
+ navigate('pagamento');
 }
 $('redeemCode').onclick=async()=>{
  if(!paymentResumeId)return;
  const code=$('redemptionCode').value.trim();if(!code)return payMsg('Informe um código.');
  $('redeemCode').disabled=true;
  try{
-  const {error}=await client.rpc('resgatar_codigo_pdf_unico',{p_codigo:code,p_curriculo:paymentResumeId});
-  if(error)throw error;
-  payMsg('Código validado! Ele permite uma exportação em PDF. Volte ao currículo e clique em “Baixar PDF”.');
+  const id=paymentResumeId;
+  const {error:redeemError}=await client.rpc('resgatar_codigo_pdf_unico',{p_codigo:code,p_curriculo:id});
+  if(redeemError)throw redeemError;
+  // Resgata o código e consome o crédito imediatamente antes da impressão.
+  // Assim, cada código libera exatamente uma exportação.
+  const {data:consumed,error:consumeError}=await client.rpc('consumir_credito_pdf_unico',{p_curriculo:id});
+  if(consumeError)throw consumeError;
+  if(consumed!==true)throw new Error('A autorização não está disponível ou já foi utilizada. Solicite um novo código.');
+  const row=rows.find(r=>String(r.id)===String(id));
+  if(!row)throw new Error('Currículo não encontrado. Atualize a lista e tente novamente.');
+  viewingId=id;
+  renderResume($('savedMount'),row.conteudo||{});
+  $('savedViewerTitle').textContent=row.nome||'Currículo salvo';
+  $('savedViewer').hidden=false;
+  paymentResumeId=null;
   $('redemptionCode').value='';
-  const id=paymentResumeId;paymentResumeId=null;
-  showSaved(id);
- }catch(error){payMsg('Não foi possível usar o código: '+(error.message||'verifique o código e tente novamente.'));}
+  navigate('salvos');
+  const root=$('savedMount').querySelector('.resume');
+  savedPreviewWasProtected=!!root?.classList.contains('protected-resume');
+  root?.classList.remove('protected-resume');
+  printResume('savedMount');
+  payMsg('Código utilizado. A impressão do PDF foi liberada uma única vez.');
+ }catch(error){
+  const detail=error.message||'verifique o código e tente novamente.';
+  if(/Could not find the function|schema cache|function .* does not exist/i.test(detail)){
+   payMsg('A função de liberação ainda não existe no Supabase. Execute o arquivo ATUALIZAR_SUPABASE.sql incluído no pacote e tente novamente.');
+  }else payMsg('Não foi possível liberar o PDF: '+detail);
+ }
  finally{$('redeemCode').disabled=false;}
 };
 $('paymentBack').onclick=()=>navigate('salvos');
