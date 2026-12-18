@@ -18,7 +18,7 @@ discCss.textContent=`
 `;
 document.head.append(discCss);
 
-let paymentResumeId=null, paymentPixKey="", lastAdminCode="", exportAllowed=false;
+let paymentResumeId=null, lastAdminCode="", exportAllowed=false, savedPreviewWasProtected=false;
 let isAdmin=false, adminRows=[], adminOffset=0, adminHasMore=false, adminViewing=null;
 let user=null, rows=[], editingId=null, viewingId=null, photoData='',selectedTemplate='preto-laranja',discResult=null,accountDisc=null,discSaving=false,accessCheckSequence=0;
 const msg=(id,s)=>{$(id).textContent=s;};
@@ -213,12 +213,12 @@ async function authScreen(){
  const logged=!!user;
  if(!logged){accessCheckSequence++;$('authScreen').hidden=false;$('workspace').hidden=true;isAdmin=false;adminRows=[];adminViewing=null;$('navAdmin').hidden=true;$('pageAdmin').hidden=true;$('authPassword').value='';accountDisc=null;discResult=null;resetEditor();updateDiscPage();rows=[];viewingId=null;$('savedViewer').hidden=true;return;}
  // Cadastro e acesso são abertos a qualquer pessoa com e-mail e senha.
- // A autorização de download continua protegida pelo fluxo de código/Pix em gateExport().
+ // A autorização de download é concedida por código de uso único.
  const seq=++accessCheckSequence, current=user;
  $('authScreen').hidden=true;$('workspace').hidden=false;
  checkAdmin();
  if(seq!==accessCheckSequence||user?.id!==current.id)return;
- msg('authstatus',`Conta ativa: ${current.email}. Download liberado por código ou pagamento.`);
+ msg('authstatus',`Conta ativa: ${current.email}.`);
  updateUsername();syncAccountDisc();buildGallery();
  const requested=location.hash.slice(1);
  const validPages=['criar','visualizar','salvos','admin','pagamento'];
@@ -246,13 +246,8 @@ async function refresh(){
   }
  }
 }
-async function checkPreviewAccess(id){
- const owner=user?.id;const root=$('savedMount').querySelector('.resume');if(!owner||!root)return;
- if(isAdmin){root.classList.remove('protected-resume');return;}
- try{const {data,error}=await client.rpc('pode_exportar_curriculo',{p_curriculo:String(id)});
- if(!error&&data===true&&user?.id===owner&&String(viewingId)===String(id)&&root===$('savedMount').querySelector('.resume'))root.classList.remove('protected-resume');}catch(e){/* permanece protegido */}
-}
-function showSaved(id){const row=rows.find(r=>r.id===id);if(!row)return;viewingId=id;renderResume($('savedMount'),row.conteudo||{});$('savedViewerTitle').textContent=row.nome||'Currículo salvo';$('savedViewer').hidden=false;navigate('salvos');$('savedViewer').scrollIntoView({behavior:'smooth',block:'start'});void checkPreviewAccess(id);}
+function showSaved(id){const row=rows.find(r=>r.id===id);if(!row)return;viewingId=id;renderResume($('savedMount'),row.conteudo||{});$('savedViewerTitle').textContent=row.nome||'Currículo salvo';$('savedViewer').hidden=false;navigate('salvos');$('savedViewer').scrollIntoView({behavior:'smooth',block:'start'});}
+const row=rows.find(r=>r.id===id);if(!row)return;viewingId=id;renderResume($('savedMount'),row.conteudo||{});$('savedViewerTitle').textContent=row.nome||'Currículo salvo';$('savedViewer').hidden=false;navigate('salvos');$('savedViewer').scrollIntoView({behavior:'smooth',block:'start'});void checkPreviewAccess(id);}
 function editSaved(id){const row=rows.find(r=>r.id===id);if(!row)return;resetEditor();editingId=id;populate(row.conteudo||{});$('editBanner').hidden=false;navigate('criar');}
 async function deleteSaved(id){if(!confirm('Excluir este currículo da sua conta? Esta ação não pode ser desfeita.'))return;const {error}=await client.from('curriculos').delete().eq('id',id).eq('usuario_id',user.id);if(error)return msg('cloudmessage','Erro ao excluir: '+error.message);if(viewingId===id){viewingId=null;$('savedViewer').hidden=true;}if(editingId===id)resetEditor();await refresh();msg('cloudmessage','Currículo excluído.');}
 async function submitAuth(method){
@@ -345,7 +340,7 @@ async function saveCloudResume(openPayment=false){
  finally{resumeSaving=false;buttons.forEach(id=>$(id).disabled=false);}
 }
 $('saveCloud').onclick=()=>saveCloudResume(false); $('saveChosen').onclick=()=>saveCloudResume(false);
-$('closeSaved').onclick=()=>{$('savedViewer').hidden=true;viewingId=null;};$('printSaved').onclick=()=>gateExport(viewingId);$('pdf').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de gerar o PDF.');renderResume($('previewMount'),values());msg('editorMessage','Salve o currículo para liberar o PDF por Pix ou código.');};$('editSaved').onclick=()=>editSaved(viewingId);
+$('closeSaved').onclick=()=>{$('savedViewer').hidden=true;viewingId=null;};$('printSaved').onclick=()=>gateExport(viewingId);$('pdf').onclick=()=>{if(!requireDisc('editorMessage'))return;if(!$('nome').value.trim())return msg('editorMessage','Preencha o nome antes de gerar o PDF.');renderResume($('previewMount'),values());msg('editorMessage','Salve o currículo para solicitar a liberação do PDF por código.');};$('editSaved').onclick=()=>editSaved(viewingId);
 let savedPrintBackup=null;
 function printResume(id){
  if($(id).querySelector('.protected-resume'))return;
@@ -455,70 +450,44 @@ async function deleteAdminResume(r){
 }
 
 
-// Liberação por código (consumo atômico no banco) ou Pix com aprovação manual.
+// Liberação por código com crédito de uma única exportação em PDF.
 const payMsg=s=>msg('paymentMessage',s);
 const escapeText=v=>String(v??'');
-// Pix dinâmico Asaas; a API Key permanece SOMENTE nas Edge Functions.
-let asaasPaymentId=null, asaasPoll=null;
-const stopAsaasPoll=()=>{if(asaasPoll){clearInterval(asaasPoll);asaasPoll=null;}};
-async function asaasStatus(){
- if(!paymentResumeId||!user)return;
- const {data,error}=await client.functions.invoke('asaas-status',{body:{curriculoId:paymentResumeId}});
- if(error){payMsg('Não foi possível verificar o Pix agora. Tente novamente.');return;}
- if(data?.liberado){stopAsaasPoll();$('asaasPaymentStatus').textContent='Pagamento confirmado. Currículo liberado!';payMsg('Pagamento confirmado! Abra seu currículo em Meus currículos para baixar o PDF.');}
- else if(data?.pagamento?.status){$('asaasPaymentStatus').textContent='Status: '+(data.pagamento.status==='PENDING'?'aguardando pagamento':data.pagamento.status);}
-}
-$('asaasCreate').onclick=async()=>{
- if(!paymentResumeId)return payMsg('Selecione primeiro um currículo salvo.');
- const cpf=$('asaasCpf').value.replace(/\D/g,'');
- if(cpf.length!==11)return payMsg('Informe um CPF válido com 11 dígitos.');
- $('asaasCreate').disabled=true;payMsg('Gerando cobrança Pix...');
- try{
-  const {data,error}=await client.functions.invoke('asaas-create-pix',{body:{curriculoId:paymentResumeId,cpf}});
-  if(error||!data?.pixPayload)throw new Error(data?.error||'Não foi possível gerar o Pix; verifique a configuração do Asaas.');
-  asaasPaymentId=data.paymentId;
-  $('asaasPayload').value=data.pixPayload;
-  $('asaasQr').src='data:image/png;base64,'+data.qrImage;
-  $('asaasDetails').hidden=false;
-  $('asaasPaymentStatus').textContent='Aguardando confirmação do Asaas...';
-  payMsg('Pix gerado. Pague no aplicativo do seu banco.');
-  stopAsaasPoll();asaasPoll=setInterval(()=>{if(!document.hidden&&paymentResumeId)void asaasStatus();},6000);
- }catch(e){payMsg(e.message||'Erro na geração do Pix.');}
- finally{$('asaasCreate').disabled=false;}
-};
-$('asaasCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('asaasPayload').value);payMsg('Pix Copia e Cola copiado.');}catch{payMsg('Selecione e copie o código exibido.');}};
 async function gateExport(id){
  if(!user||!id)return alert('Primeiro salve e abra um currículo da sua conta.');
  const row=rows.find(r=>String(r.id)===String(id));
  if(!row)return alert('Currículo não encontrado.');
  if(isAdmin){$('savedMount').querySelector('.resume')?.classList.remove('protected-resume');printResume('savedMount');return;}
- const {data,error}=await client.rpc('pode_exportar_curriculo',{p_curriculo:String(id)});
- if(error){alert('O sistema de liberação ainda não está instalado no Supabase: '+error.message);return;}
- if(data===true){if(String(viewingId)!==String(id)||!user)return;$('savedMount').querySelector('.resume')?.classList.remove('protected-resume');printResume('savedMount');return;}
- paymentResumeId=String(id);
- $('paymentResumeName').textContent='Currículo: '+(row.nome||'Sem nome');
- $('redemptionCode').value='';payMsg('Selecione uma forma de liberação.');
- $('asaasDetails').hidden=true;$('asaasPayload').value='';$('asaasCpf').value='';stopAsaasPoll();navigate('pagamento');
- const {data:previous}=await client.from('curriculos_asaas_pagamentos').select('status').eq('curriculo_id',paymentResumeId).eq('usuario_id',user.id).order('criado_em',{ascending:false}).limit(1);
- if(previous?.[0]?.status==='PENDING')payMsg('Há um Pix pendente. Você pode gerar um novo QR Code, se necessário.');
+ if(String(viewingId)!==String(id))showSaved(id);
+ const {data:hasCredit,error:checkError}=await client.rpc('tem_credito_pdf_unico',{p_curriculo:String(id)});
+ if(checkError){alert('Não foi possível verificar a autorização: '+checkError.message+'\nExecute o arquivo SQL de atualização no Supabase.');return;}
+ if(hasCredit!==true){
+  paymentResumeId=String(id);
+  $('paymentResumeName').textContent='Currículo: '+(row.nome||'Sem nome');
+  $('redemptionCode').value='';payMsg('Informe o código de uso único para liberar um PDF.');navigate('pagamento');return;
+ }
+ // Consumo atômico no banco imediatamente antes de abrir a impressão.
+ const {data:consumed,error}=await client.rpc('consumir_credito_pdf_unico',{p_curriculo:String(id)});
+ if(error){alert('Não foi possível consumir a autorização: '+error.message);return;}
+ if(consumed!==true){alert('Esta autorização já foi utilizada ou expirou. Solicite um novo código.');return;}
+ const root=$('savedMount').querySelector('.resume');savedPreviewWasProtected=!!root?.classList.contains('protected-resume');root?.classList.remove('protected-resume');
+ printResume('savedMount');
 }
 $('redeemCode').onclick=async()=>{
  if(!paymentResumeId)return;
  const code=$('redemptionCode').value.trim();if(!code)return payMsg('Informe um código.');
  $('redeemCode').disabled=true;
- const {error}=await client.rpc('resgatar_codigo_curriculo',{p_codigo:code,p_curriculo:paymentResumeId});
- $('redeemCode').disabled=false;
- if(error)return payMsg('Não foi possível usar o código: '+error.message);
- payMsg('Código aceito! Seu currículo está liberado permanentemente para esta conta. Abra-o em Meus currículos para salvar em PDF.');
+ try{
+  const {error}=await client.rpc('resgatar_codigo_pdf_unico',{p_codigo:code,p_curriculo:paymentResumeId});
+  if(error)throw error;
+  payMsg('Código validado! Ele permite uma exportação em PDF. Volte ao currículo e clique em “Baixar PDF”.');
+  $('redemptionCode').value='';
+  const id=paymentResumeId;paymentResumeId=null;
+  showSaved(id);
+ }catch(error){payMsg('Não foi possível usar o código: '+(error.message||'verifique o código e tente novamente.'));}
+ finally{$('redeemCode').disabled=false;}
 };
-$('paymentCheck').onclick=async()=>{await asaasStatus();
- if(!paymentResumeId)return;
- const {data,error}=await client.rpc('pode_exportar_curriculo',{p_curriculo:paymentResumeId});
- if(error)return payMsg('Erro: '+error.message);
- if(data===true){payMsg('Currículo liberado!');showSaved(rows.find(r=>String(r.id)===paymentResumeId)?.id);}
- else payMsg('Ainda não há autorização de download. Se enviou Pix, aguarde a conferência.');
-};
-$('paymentBack').onclick=()=>{stopAsaasPoll();navigate('salvos');};
+$('paymentBack').onclick=()=>navigate('salvos');
 $('adminGenerateCode').onclick=async()=>{
  if(!isAdmin)return;
  $('adminGenerateCode').disabled=true;
@@ -526,63 +495,20 @@ $('adminGenerateCode').onclick=async()=>{
  $('adminGenerateCode').disabled=false;
  if(error)return msg('adminPaymentMessage','Erro ao gerar código: '+error.message);
  lastAdminCode=data;$('adminNewCode').textContent=data;
- $('adminCopyCode').hidden=false;msg('adminPaymentMessage','Código criado. Entregue ao aluno; somente o primeiro uso será aceito.');
+ $('adminCopyCode').hidden=false;msg('adminPaymentMessage','Código criado. Ele libera uma única exportação em PDF.');
  loadAdminPayments();
 };
 $('adminCopyCode').onclick=async()=>{if(lastAdminCode){try{await navigator.clipboard.writeText(lastAdminCode);msg('adminPaymentMessage','Código copiado.');}catch(e){msg('adminPaymentMessage','Selecione e copie o código exibido.');}}};
-$('adminSavePix').onclick=async()=>{
- if(!isAdmin)return;
- const key=$('adminPixKey').value.trim(),name=$('adminPixName').value.trim();
- if(key.length<5||name.length<2)return msg('adminPaymentMessage','Informe a chave Pix e o recebedor.');
- const {error}=await client.rpc('configurar_chave_pix',{p_chave:key,p_recebedor:name});
- msg('adminPaymentMessage',error?'Erro: '+error.message:'Dados Pix salvos. Confirme que a chave pertence ao recebedor indicado.');
-};
 $('adminLoadPayments').onclick=()=>loadAdminPayments();
 async function loadAdminPayments(){
  if(!isAdmin||!user)return;
  const owner=user.id;
- const [config,requests,codes]=await Promise.all([
- client.from('curriculos_pix_config').select('chave_pix,recebedor').eq('id',1).maybeSingle(),
- client.from('curriculos_pix_pedidos').select('id,curriculo_id,usuario_id,pagador_nome,valor_centavos,solicitado_em,status').eq('status','pendente').order('solicitado_em',{ascending:true}).limit(100),
- client.from('curriculos_codigos').select('codigo,usado_em,criado_em').order('criado_em',{ascending:false}).limit(40)
- ]);
+ const {data:codes,error}=await client.from('curriculos_codigos').select('codigo,usado_em,criado_em').order('criado_em',{ascending:false}).limit(40);
  if(!isAdmin||owner!==user?.id)return;
- if(config.data){$('adminPixKey').value=config.data.chave_pix||'';$('adminPixName').value=config.data.recebedor||'';}
- const target=$('adminPixRequests');target.replaceChildren();
- if(requests.error){target.textContent='Não foi possível carregar os pedidos: '+requests.error.message;}else if(!requests.data?.length){target.innerHTML='<div class="admin-empty-state"><strong>Nenhum pedido pendente</strong><span>Quando um aluno solicitar conferência de Pix, o pedido aparecerá aqui.</span></div>';}else{
-   const ids=[...new Set(requests.data.map(r=>String(r.curriculo_id)))];
-   // A consulta administrativa já respeita a política de acesso configurada para currículos.
-   const {data:resumes}=await client.from('curriculos').select('id,nome');
-   const byId=new Map((resumes||[]).map(r=>[String(r.id),r.nome]));
-   for(const r of requests.data){
-    const box=document.createElement('div');box.className='admin-pay-row';
-    const summary=document.createElement('p');summary.textContent=`Currículo: ${byId.get(String(r.curriculo_id))||r.curriculo_id} | Pagador informado: ${r.pagador_nome} | Usuário: ${r.usuario_id} | Valor: R$ 10,00 | Pedido: ${new Date(r.solicitado_em).toLocaleString('pt-BR')}`;
-    const buttons=document.createElement('div');buttons.className='actions';
-    for(const [title,approved] of [['Confirmar recebimento e liberar',true],['Recusar pedido',false]]){
-      const b=document.createElement('button');b.type='button';b.className=approved?'':'light';b.textContent=title;
-      b.onclick=async()=>{
-       if(!confirm(approved?'Você conferiu no extrato o recebimento de R$ 10,00 referente a este pedido?':'Recusar a solicitação de pagamento?'))return;
-       b.disabled=true;
-       const {error}=await client.rpc('decidir_pedido_pix',{p_pedido:r.id,p_aprovar:approved});
-       if(error){b.disabled=false;return msg('adminPaymentMessage','Erro: '+error.message);}
-       msg('adminPaymentMessage',approved?'Pagamento confirmado e currículo liberado.':'Solicitação recusada.');loadAdminPayments();
-      };buttons.append(b);
-    }
-    box.append(summary,buttons);target.append(box);
-   }
- }
- const asaasList=$('adminAsaasList');
- if(asaasList){
-  const {data:payments,error:err}=await client.from('curriculos_asaas_pagamentos').select('curriculo_id,valor_centavos,status,criado_em,confirmado_em').order('criado_em',{ascending:false}).limit(30);
-  asaasList.replaceChildren();
-  if(err){asaasList.textContent='Integração Asaas ainda não instalada no Supabase.';}
-  else if(!payments?.length){asaasList.textContent='Nenhum pagamento automático registrado.';}
-  else for(const p of payments){const line=document.createElement('p');line.className='admin-pay-row';line.textContent=`Currículo ${p.curriculo_id} · R$ ${(p.valor_centavos/100).toFixed(2).replace('.',',')} · ${p.status} · ${new Date(p.criado_em).toLocaleString('pt-BR')}`;asaasList.append(line);}
- }
  const list=$('adminCodeList');list.replaceChildren();
- if(codes.error){list.textContent='Não foi possível carregar códigos: '+codes.error.message;}
- else if(!codes.data?.length){list.innerHTML='<div class="admin-empty-state"><strong>Nenhum código gerado</strong><span>Use o botão “Gerar novo código” acima para criar o primeiro código de liberação.</span></div>';}
- else for(const r of codes.data){const p=document.createElement('p');p.className='admin-pay-row';p.textContent=`${r.codigo} — ${r.usado_em?'USADO':'DISPONÍVEL'} — criado em ${new Date(r.criado_em).toLocaleString('pt-BR')}`;list.append(p);}
+ if(error){list.textContent='Não foi possível carregar códigos: '+error.message;return;}
+ if(!codes?.length){list.innerHTML='<div class="admin-empty-state"><strong>Nenhum código gerado</strong><span>Use “Gerar novo código” para criar o primeiro código de uso único.</span></div>';return;}
+ for(const r of codes){const p=document.createElement('p');p.className='admin-pay-row';p.textContent=`${r.codigo} — ${r.usado_em?'UTILIZADO':'DISPONÍVEL'} — criado em ${new Date(r.criado_em).toLocaleString('pt-BR')}`;list.append(p);}
 }
 
 // Medidas de dissuasão locais: não impedem captura pelo sistema operacional.
