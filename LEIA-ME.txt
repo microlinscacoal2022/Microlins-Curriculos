@@ -1,17 +1,13 @@
-MICROLINS — MODELOS DE CURRÍCULO 1, 2, 3 E 4
+ATUALIZAÇÃO MICROLINS — MODELO 4 VERDE E BRANCO
 
-Foram mantidos os Modelos 1 e 3 e adicionados:
-- Modelo 2: baseado no PDF "Currículo - Simples e preto" (foto circular à esquerda, nome e contatos à direita, visual preto/marrom e seções limpas).
-- Modelo 4: baseado no PDF "Preto e Branco Moderno Currículo Profissional" (cabeçalho cinza, foto quadrada, contatos ao lado e seções com linha vertical).
+Esta versão substitui o visual antigo do Modelo 4 pelo modelo de referência enviado:
+- cabeçalho verde-oliva;
+- nome e profissão à esquerda;
+- foto circular à direita;
+- contatos no cabeçalho;
+- seções em coluna única, com títulos verdes e divisórias horizontais;
+- ajustes específicos para visualização, impressão e PDF.
 
-Os dados dos currículos continuam sendo preenchidos automaticamente nos quatro layouts.
-Os modelos novos usam IDs próprios para não confundir o Modelo 2 anterior que havia sido removido.
+O nome e o identificador interno do Modelo 4 foram mantidos. Currículos já salvos nesse modelo passam a usar o novo visual automaticamente, sem alterar os dados.
 
-INSTALAÇÃO
-1. Extraia este ZIP.
-2. No GitHub do projeto, substitua index.html e app.js pelos arquivos deste pacote.
-3. Faça Commit changes.
-4. Aguarde o Render concluir o deploy.
-5. Atualize o site com Ctrl+F5.
-
-Não exclua config.js, logo-microlins.png, favicon ou demais arquivos existentes do projeto.
+Para publicar, substitua no GitHub os arquivos index.html e app.js pelos arquivos deste pacote e faça Commit changes. Mantenha os demais arquivos existentes do projeto (por exemplo, config.js e logo-microlins.png).
