@@ -249,35 +249,50 @@ async function refresh(){
 function showSaved(id){const row=rows.find(r=>r.id===id);if(!row)return;viewingId=id;renderResume($('savedMount'),row.conteudo||{});$('savedViewerTitle').textContent=row.nome||'Currículo salvo';$('savedViewer').hidden=false;navigate('salvos');$('savedViewer').scrollIntoView({behavior:'smooth',block:'start'});void checkPreviewAccess(id);}
 function editSaved(id){const row=rows.find(r=>r.id===id);if(!row)return;resetEditor();editingId=id;populate(row.conteudo||{});$('editBanner').hidden=false;navigate('criar');}
 async function deleteSaved(id){if(!confirm('Excluir este currículo da sua conta? Esta ação não pode ser desfeita.'))return;const {error}=await client.from('curriculos').delete().eq('id',id).eq('usuario_id',user.id);if(error)return msg('cloudmessage','Erro ao excluir: '+error.message);if(viewingId===id){viewingId=null;$('savedViewer').hidden=true;}if(editingId===id)resetEditor();await refresh();msg('cloudmessage','Currículo excluído.');}
+function showRecovery(show=true){
+ $('authLoginPanel').hidden=show;$('authRecoveryPanel').hidden=!show;
+ if(show){$('recoveryEmail').value=$('authEmail').value.trim();$('recoveryCodeArea').hidden=true;$('recoveryCode').value='';$('newPassword').value='';$('confirmNewPassword').value='';}
+ msg('authmessage','');
+}
 async function submitAuth(method){
- const name=$('authName').value.trim(), email=$('authEmail').value.trim(), password=$('authPassword').value;
- if(!name||!email||!password)return msg('authmessage','Preencha os três campos: nome, e-mail e senha.');
+ const name=$('authName').value.trim(),email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email)return msg('authmessage','Informe seu e-mail.');
+ if(method==='signUp'&&!name)return msg('authmessage','Informe seu nome completo para criar a conta.');
+ if(!password)return msg('authmessage','Informe sua senha.');
  if(password.length<6)return msg('authmessage','A senha precisa ter pelo menos 6 caracteres.');
- const btn=$(method==='signUp'?'signup':'signin');
- btn.disabled=true;
+ const btn=$(method==='signUp'?'signup':'signin');btn.disabled=true;
  try{
   if(method==='signUp'){
    const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin}});
-   if(error)throw error;
-   msg('authmessage',!data.session?'Cadastro solicitado. Confirme seu e-mail antes de entrar.':'Conta criada com sucesso.');
+   if(error){const m=String(error.message||'').toLowerCase();if(/already registered|already exists|user exists|email.*taken/.test(m))return msg('authmessage','Este e-mail já está cadastrado. Faça login ou use “Esqueci minha senha”.');throw error;}
+   if(data.user&&!data.session&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return msg('authmessage','Este e-mail já está cadastrado. Faça login ou use “Esqueci minha senha”.');
+   msg('authmessage',!data.session?'Cadastro iniciado! Confira sua caixa de entrada e confirme o e-mail para ativar a conta.':'Conta criada com sucesso. Você já pode entrar.');
   }else{
-   const {data,error}=await client.auth.signInWithPassword({email,password});
-   if(error)throw error;
+   const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
    const savedName=String(data.user?.user_metadata?.full_name||data.user?.user_metadata?.name||'').trim();
    const normalizeName=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
-   if(savedName && normalizeName(savedName)!==normalizeName(name)){
-    await client.auth.signOut();
-    msg('authmessage','O nome informado não corresponde ao cadastro desta conta. Confira o nome cadastrado.');
-    return;
-   }
-   // Contas antigas sem nome cadastrado são atualizadas no primeiro acesso válido.
-   if(!savedName){
-    const {error:updateError}=await client.auth.updateUser({data:{full_name:name}});
-    if(updateError)throw updateError;
-   }
+   if(savedName&&name&&normalizeName(savedName)!==normalizeName(name)){await client.auth.signOut();msg('authmessage','O nome informado não corresponde ao cadastro desta conta. Confira o nome cadastrado.');return;}
+   if(!savedName&&name){const {error:updateError}=await client.auth.updateUser({data:{full_name:name}});if(updateError)throw updateError;}
    msg('authmessage','Acesso realizado.');
   }
- }catch(error){msg('authmessage',error.message||'Falha de autenticação.');}
+ }catch(error){const m=String(error.message||'');if(/invalid login credentials/i.test(m))msg('authmessage','E-mail ou senha incorretos. Confira os dados ou recupere sua senha.');else if(/email not confirmed/i.test(m))msg('authmessage','Seu e-mail ainda não foi confirmado. Confira sua caixa de entrada.');else msg('authmessage',m||'Falha de autenticação.');}
+ finally{btn.disabled=false;}
+}
+async function sendRecoveryCode(){
+ const email=$('recoveryEmail').value.trim();if(!email)return msg('authmessage','Informe o e-mail cadastrado.');
+ const btn=$('sendRecoveryCode');btn.disabled=true;
+ try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});if(error)throw error;$('recoveryCodeArea').hidden=false;msg('authmessage','Solicitação enviada. Confira a caixa de entrada e o spam. Digite abaixo o código recebido.');}
+ catch(error){msg('authmessage','Não foi possível enviar o código: '+(error.message||'verifique a configuração de e-mail do sistema.'));}
+ finally{btn.disabled=false;}
+}
+async function confirmRecovery(){
+ const email=$('recoveryEmail').value.trim(),token=$('recoveryCode').value.trim(),password=$('newPassword').value,confirm=$('confirmNewPassword').value;
+ if(!email||!token)return msg('authmessage','Informe o e-mail e o código recebido.');
+ if(password.length<6)return msg('authmessage','A nova senha precisa ter pelo menos 6 caracteres.');
+ if(password!==confirm)return msg('authmessage','As senhas não conferem. Digite novamente.');
+ const btn=$('confirmRecovery');btn.disabled=true;
+ try{const {data,error}=await client.auth.verifyOtp({email,token,type:'recovery'});if(error)throw error;if(!data.session)throw new Error('O código não foi validado. Solicite um novo código.');const {error:updateError}=await client.auth.updateUser({password});if(updateError)throw updateError;await client.auth.signOut();user=null;showRecovery(false);$('authPassword').value='';$('authEmail').value=email;msg('authmessage','Senha alterada com sucesso! Agora entre usando sua nova senha.');}
+ catch(error){msg('authmessage','Não foi possível validar o código ou trocar a senha: '+(error.message||'tente solicitar outro código.'));}
  finally{btn.disabled=false;}
 }
 function updateDiscStatus(){
@@ -310,7 +325,7 @@ window.addEventListener('message',async event=>{
 });
 $('editUsername').onclick=async()=>{if(!user)return;const name=prompt('Qual nome deve aparecer no menu?',displayName(user));if(name===null)return;const cleaned=name.trim().slice(0,80);if(!cleaned)return alert('Informe um nome válido.');const {data,error}=await client.auth.updateUser({data:{full_name:cleaned}});if(error)return alert('Não foi possível atualizar: '+error.message);user=data.user||user;updateUsername();};
 $('signin').onclick=()=>submitAuth('signIn');$('signup').onclick=()=>submitAuth('signUp');
-$('forgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return msg('authmessage','Informe seu e-mail para recuperar a senha.');const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});msg('authmessage',error?error.message:'Se o e-mail estiver cadastrado, você receberá instruções.');};
+$('forgot').onclick=()=>showRecovery(true);$('backToLogin').onclick=()=>showRecovery(false);$('sendRecoveryCode').onclick=sendRecoveryCode;$('resendRecoveryCode').onclick=sendRecoveryCode;$('confirmRecovery').onclick=confirmRecovery;
 $('logout').onclick=async()=>{await client.auth.signOut();user=null;authScreen();history.replaceState(null,'',location.pathname);};
 $('navAdmin').onclick=()=>{if(isAdmin)navigate('admin')};$('adminRefresh').onclick=()=>loadAdmin(true);$('adminMore').onclick=()=>loadAdmin(false);$('adminSearch').oninput=renderAdminList;$('adminClose').onclick=()=>{$('adminViewer').hidden=true;adminViewing=null};$('adminPrint').onclick=()=>{if(adminViewing)printResume('adminMount')};
 $('navCriar').onclick=()=>{buildGallery();navigate('criar');};$('navSalvos').onclick=()=>navigate('salvos');$('cancelEdit').onclick=()=>{resetEditor();navigate('criar');};$('newResume').onclick=()=>resetEditor();
@@ -544,8 +559,9 @@ window.addEventListener('keydown',e=>{
  }
 });
 client.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){setTimeout(async()=>{const pass=prompt('Digite uma nova senha com pelo menos 6 caracteres:');if(pass===null)return;if(pass.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');const {error}=await client.auth.updateUser({password:pass});alert(error?error.message:'Senha atualizada com sucesso.');},0);}
- const previous=user?.id;user=session?.user||null;const accountChanged=previous!==user?.id;
+ const previous=user?.id;user=session?.user||null;
+ if(event==='PASSWORD_RECOVERY'){showRecovery(true);$('recoveryCodeArea').hidden=false;msg('authmessage','Código validado. Informe e confirme sua nova senha.');return;}
+ const accountChanged=previous!==user?.id;
  if(accountChanged){draftReady=false;paymentResumeId=null;isAdmin=false;adminRows=[];$('navAdmin').hidden=true;}
  // Renovação de sessão/retorno à aba não limpa os campos nem força a tela Criar.
  if(accountChanged||event==='INITIAL_SESSION'){

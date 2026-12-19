@@ -1,0 +1,42 @@
+MICROLINS CACOAL — AJUSTE DE CADASTRO E RECUPERAÇÃO DE SENHA
+
+Arquivos incluídos:
+- index.html
+- app.js
+
+O pacote parte da versão anterior do visual Microlins (não usa o redesenho Careerfy). Substitui somente a tela e a lógica de autenticação.
+
+Ajustes:
+1. Mensagem amigável para e-mail já cadastrado, quando o Supabase fornece o sinal de duplicidade.
+2. Mensagens mais claras para senha incorreta e e-mail não confirmado.
+3. Recuperação com tela própria: enviar código, reenviar código, validar código, cadastrar nova senha e confirmar nova senha.
+4. Remoção do antigo prompt de navegador que pedia uma nova senha sem uma tela adequada.
+
+CONFIGURAÇÃO OBRIGATÓRIA NO SUPABASE PARA O CÓDIGO DIGITÁVEL:
+O front-end usa Supabase Auth. Para o e-mail de redefinição trazer o código numérico, configure no painel:
+
+A) Authentication > Email Templates > Reset Password:
+   Inclua o token no corpo do e-mail usando exatamente {{ .Token }}.
+   Exemplo: "Seu código para redefinir a senha do Meu Currículo Profissional é: {{ .Token }}. Ele é pessoal e temporário."
+   O template padrão costuma usar um link; altere o conteúdo para exibir o token para que o aluno possa digitá-lo no site.
+
+B) Authentication > URL Configuration:
+   Site URL: https://microlins-curriculos.onrender.com
+   Redirect URLs: inclua https://microlins-curriculos.onrender.com/**
+   Depois que o domínio personalizado estiver ativo, inclua também https://microlinscacoal.com.br/** e ajuste a Site URL.
+
+C) Authentication > SMTP Settings:
+   Configure um SMTP próprio com remetente verificado para que os códigos cheguem de forma confiável. O envio padrão do Supabase pode ter limites e não é indicado para muitos alunos.
+
+PUBLICAÇÃO:
+1. Faça backup dos arquivos atuais no GitHub.
+2. Substitua SOMENTE index.html e app.js pelos arquivos deste pacote.
+3. NÃO substitua config.js, arquivos SQL, teste-disc.html, imagens/logos ou configurações do Supabase.
+4. Faça commit na branch conectada ao Render e aguarde o deploy.
+5. Teste com contas de teste: cadastro novo, tentativa com e-mail já cadastrado, login e recuperação completa.
+
+PRESERVAÇÃO:
+Não há alteração em tabelas, SQL, contas existentes, currículos, fotos, resultados DISC ou painel administrativo.
+
+NOTA SOBRE E-MAIL DUPLICADO:
+O Supabase pode ocultar intencionalmente a existência de uma conta quando a confirmação de e-mail está ativa. O código mostra a mensagem de duplicidade quando recebe erro explícito ou a resposta de identidades vazias; não consulta tabelas administrativas nem expõe dados de usuários no navegador.
